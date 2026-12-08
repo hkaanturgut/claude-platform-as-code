@@ -227,6 +227,8 @@ The Console shows that the CI service account created the deployment, not a pers
 | At-least-once delivery | The first verified `agent.updated` arrived **twice, 12 seconds apart**, with the same `webhook-id`: a retry after the scaled-to-zero receiver's cold start. Deduplicate on `webhook-id`. |
 | Telemetry headers are write-only | The API returns only `header_names`. Changing the token means bumping `headers_wo_version`. |
 | A failed Container App create leaves an orphan | Azure kept the `Failed` app, and the next apply hit "already exists". Delete it or `terraform import` it before re-applying. |
+| Azure adds a default workload profile | Container Apps environments get a `Consumption` workload profile automatically. Declare it, and set `workload_profile_name` on the apps, or every apply tries to remove it. |
+| Local plans need the write-only values | `value_wo` requires a value even when nothing changes. CI passes the real token. Locally, a placeholder is safe because `value_wo_version` is unchanged, so nothing is sent. |
 | Pin real image tags | `otel/opentelemetry-collector-contrib:0.115.0` is gone from Docker Hub. Check that a tag exists before pinning it. |
 
 ## Cost
