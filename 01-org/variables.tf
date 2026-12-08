@@ -31,18 +31,23 @@ variable "deletion_protection" {
   default     = true
 }
 
-variable "telemetry_endpoint_url" {
-  description = "Optional OTLP/HTTP collector base URL (https, port 443). null skips it."
-  type        = string
-  default     = null
+variable "enable_observability" {
+  description = "Wire the telemetry destination and org webhook to 03-observability."
+  type        = bool
+  default     = true
 }
 
-variable "telemetry_headers" {
-  description = "Collector auth headers. Write-only: never stored in state."
-  type        = map(string)
-  default     = {}
+variable "otlp_bearer_token" {
+  description = "Same token as 03-observability. Write-only: never in state or plan."
+  type        = string
+  default     = null
   sensitive   = true
   ephemeral   = true
+}
+
+variable "otlp_bearer_token_version" {
+  type    = number
+  default = 1
 }
 
 variable "workspace_spend_limit_cents" {

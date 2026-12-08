@@ -17,3 +17,11 @@ output "federation_rule_id" {
 output "org_ci_service_account_id" {
   value = anthropic_service_account.org_ci.id
 }
+
+output "telemetry_destination_id" {
+  value = try(anthropic_beta_telemetry_destination.otel[0].id, null)
+}
+
+output "org_webhook_id" {
+  value = try(anthropic_beta_organization_webhook.org[0].id, null)
+}

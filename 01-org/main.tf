@@ -61,14 +61,47 @@ resource "anthropic_federation_rule" "deploy" {
 }
 
 # --- Optional governance ----------------------------------------------------
-resource "anthropic_beta_telemetry_destination" "otel" {
-  count        = var.telemetry_endpoint_url == null ? 0 : 1
-  display_name = "${var.name}-otel"
-  endpoint_url = var.telemetry_endpoint_url
-  workspaces   = { include = { workspace_ids = [anthropic_workspace.lab.id] } }
+# Receivers live in 03-observability (Azure Container Apps).
+data "terraform_remote_state" "obs" {
+  count   = var.enable_observability ? 1 : 0
+  backend = "azurerm"
+  config = {
+    resource_group_name  = "rg-claude-platform-tfstate"
+    storage_account_name = "stclaudetf2dc340ff"
+    container_name       = "tfstate"
+    key                  = "03-observability.tfstate"
+    use_azuread_auth     = true
+  }
+}
 
-  headers_wo         = var.telemetry_headers
-  headers_wo_version = 1 # bump when the headers change
+locals {
+  obs = var.enable_observability ? data.terraform_remote_state.obs[0].outputs : null
+}
+
+# Traces of Messages API requests and Managed Agents sessions in agents-lab,
+# metadata only, to the OTel collector. The bearer token is write-only.
+resource "anthropic_beta_telemetry_destination" "otel" {
+  count        = var.enable_observability ? 1 : 0
+  display_name = "${var.name}-azure-monitor"
+  endpoint_url = local.obs.otlp_endpoint_url
+  workspaces   = { include = { workspace_ids = [anthropic_workspace.lab.id] } }
+  traces       = { content_mode = "metadata_only" }
+
+  headers_wo         = { authorization = "Bearer ${var.otlp_bearer_token}" }
+  headers_wo_version = var.otlp_bearer_token_version
+}
+
+# Organization events. Terraform never sees the signing secret: regenerate it
+# once and pipe it straight into Key Vault (README > Bootstrap).
+resource "anthropic_beta_organization_webhook" "org" {
+  count       = var.enable_observability ? 1 : 0
+  name        = "${var.name}-org-events"
+  description = "Organization events to the Azure webhook receiver."
+  url         = "${local.obs.webhook_base_url}/org"
+  enabled_events = [
+    "user_profile.enforcement_action_opened",
+    "user_profile.enforcement_action_resolved",
+  ]
 }
 
 resource "anthropic_beta_spend_limit" "workspace" {
