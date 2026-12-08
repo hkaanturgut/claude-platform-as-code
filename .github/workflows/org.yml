@@ -27,6 +27,7 @@ env:
   TF_VAR_github_repository_id: ${{ github.repository_id }}
   TF_VAR_github_repository_owner_id: ${{ github.repository_owner_id }}
   TF_VAR_admin_profile: ci
+  TF_VAR_otlp_bearer_token: ${{ secrets.OTLP_BEARER_TOKEN }}
 
 jobs:
   plan-apply:
