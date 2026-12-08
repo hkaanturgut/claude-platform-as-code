@@ -1,0 +1,36 @@
+{
+  "type": "federation_rule",
+  "id": "fdrl_01H92gRAGmZvG3xHdMumHSAs",
+  "name": "agents-lab-deploy",
+  "description": null,
+  "issuer_id": "fdis_01RbxpDVALc2LQZQ7Eo97SN5",
+  "issuer_name": "github-actions",
+  "match": {
+    "subject_prefix": null,
+    "audience": "https://api.anthropic.com",
+    "claims": {
+      "repository_id": "1488317344",
+      "repository_owner_id": "113396342",
+      "ref": "refs/heads/main",
+      "event_name": "push"
+    },
+    "condition": null
+  },
+  "attributes": null,
+  "target": {
+    "type": "service_account",
+    "service_account_id": "svac_01E2Ds89FbCp2SH53Rk9Romi",
+    "service_account_name": "agents-lab-ci"
+  },
+  "workspace_id": "wrkspc_01ST83aYE66JtKRsNeRfQj9q",
+  "workspace_ids": ["wrkspc_01ST83aYE66JtKRsNeRfQj9q"],
+  "applies_to_all_workspaces": false,
+  "oauth_scope": "workspace:developer",
+  "token_lifetime_seconds": 900,
+  "archived_at": null,
+  "created_by_actor_id": "user_REDACTED",
+  "archived_by_actor_id": null,
+  "updated_by_actor_id": null,
+  "created_at": "2026-12-08T10:48:42.441858Z",
+  "updated_at": "2026-12-08T10:48:42.441858Z"
+}

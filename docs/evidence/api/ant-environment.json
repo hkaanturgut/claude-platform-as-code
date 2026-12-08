@@ -1,0 +1,30 @@
+{
+  "id": "env_019zrzDbc1SfbsMG5XyFt2Gj",
+  "type": "environment",
+  "name": "locked-down",
+  "description": "No outbound access except hosts listed here.",
+  "created_at": "2026-12-08T10:53:44.621705Z",
+  "updated_at": "2026-12-08T10:53:44.621705Z",
+  "archived_at": null,
+  "state": "active",
+  "config": {
+    "type": "cloud",
+    "packages": {
+      "type": "packages",
+      "pip": [],
+      "npm": [],
+      "apt": [],
+      "cargo": [],
+      "gem": [],
+      "go": []
+    },
+    "networking": {
+      "type": "limited",
+      "allow_mcp_servers": false,
+      "allow_package_managers": false,
+      "allowed_hosts": []
+    }
+  },
+  "metadata": {},
+  "scope": "organization"
+}

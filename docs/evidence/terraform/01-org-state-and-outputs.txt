@@ -1,0 +1,17 @@
+$ terraform version
+Terraform v1.12.2
+on darwin_arm64
+
+$ terraform state list
+data.anthropic_organization.this
+anthropic_federation_issuer.github
+anthropic_federation_rule.deploy
+anthropic_service_account.ci
+anthropic_workspace.lab
+anthropic_workspace_service_account.ci
+
+$ terraform output
+federation_rule_id = "fdrl_01H92gRAGmZvG3xHdMumHSAs"
+organization_name = "hkaanturgut"
+service_account_id = "svac_01E2Ds89FbCp2SH53Rk9Romi"
+workspace_id = "wrkspc_01ST83aYE66JtKRsNeRfQj9q"

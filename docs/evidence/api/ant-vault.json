@@ -1,0 +1,11 @@
+{
+  "archived_at": null,
+  "created_at": "2026-12-08T10:53:44.547282Z",
+  "display_name": "agents-lab tools",
+  "id": "vlt_011Chp8joNWbLUA7JJyo7KgS",
+  "metadata": {
+    "managed_by": "terraform"
+  },
+  "type": "vault",
+  "updated_at": "2026-12-08T10:53:44.547282Z"
+}

@@ -1,0 +1,15 @@
+$ terraform version
+Terraform v1.12.2
+on darwin_arm64
+
+$ terraform state list
+data.anthropic_models.active
+anthropic_beta_agent.reviewer
+anthropic_beta_environment.locked
+anthropic_beta_vault.tools
+
+$ terraform output
+agent_id = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+agent_version = 1
+environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+vault_id = "vlt_011Chp8joNWbLUA7JJyo7KgS"

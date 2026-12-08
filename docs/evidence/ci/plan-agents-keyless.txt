@@ -1,0 +1,12 @@
+GitHub Actions run 48043875690, job plan-agents (push to main, keyless OIDC federation)
+validate (02-agents): success
+validate (01-org): success
+plan-agents: success
+
+^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+data.anthropic_models.active: Reading...
+data.anthropic_models.active: Read complete after 0s
+  # anthropic_beta_agent.reviewer will be created
+  # anthropic_beta_environment.locked will be created
+  # anthropic_beta_vault.tools will be created
+Plan: 3 to add, 0 to change, 0 to destroy.

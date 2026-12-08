@@ -1,0 +1,82 @@
+$ terraform plan -destroy
+anthropic_beta_vault.tools: Refreshing state... [id=vlt_011Chp8joNWbLUA7JJyo7KgS]
+data.anthropic_models.active: Reading...
+anthropic_beta_environment.locked: Refreshing state... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+data.anthropic_models.active: Read complete after 0s
+anthropic_beta_agent.reviewer: Refreshing state... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+Changes to Outputs:
+  - agent_id       = "agent_018nwhB8Ev7KvpyWyX9RSQJN" -> null
+  - agent_version  = 1 -> null
+  - environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj" -> null
+  - vault_id       = "vlt_011Chp8joNWbLUA7JJyo7KgS" -> null
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+Warning: Anthropic organization
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on versions.tf line 15, in provider "anthropic":
+  15: provider "anthropic" {
+This run reads and changes resources in workspace
+wrkspc_01ST83aYE66JtKRsNeRfQj9q of organization
+<org-id>.
+Error: Environment is protected from deletion
+  with anthropic_beta_environment.locked,
+  on main.tf line 13, in resource "anthropic_beta_environment" "locked":
+  13:   deletion_protection = var.deletion_protection
+This plan destroys the environment, which deletes it, and its
+deletion_protection is on. Deleting an environment cannot be undone, and a
+new environment has a new id. New sessions that name the old id are refused,
+deployments that use it fail their next run, and Claude Tag settings that
+name it keep the old id until you change them.
+To let Terraform delete it, set deletion_protection = false, apply that
+change, and run the destroy again. To stop managing the environment without
+deleting it, remove it from state instead: a `removed` block with `lifecycle
+{ destroy = false }`, or `terraform state rm`.
+If `terraform show` lists a deposed object for this resource, a forced
+replacement created the new environment before deleting the old one
+(`create_before_destroy`), and the old one was kept. Configuration does not
+reach a deposed object, so turning deletion_protection off cannot release it.
+First note the ids of both objects from `terraform show`: once the resource
+is removed from state, Terraform no longer holds them. Remove the resource
+from state in one of the two ways above, which deletes nothing, and then run
+`terraform import` with the id of the environment to keep.
+Error: Vault is protected from deletion
+  with anthropic_beta_vault.tools,
+  on main.tf line 29, in resource "anthropic_beta_vault" "tools":
+  29:   deletion_protection = var.deletion_protection
+This plan destroys the vault, which deletes it, and its deletion_protection
+is on. Deleting a vault cannot be undone, and it deletes every credential in
+the vault. Sessions that use the vault lose those credentials, and
+deployments that list it fail their next run.
+To let Terraform delete it, set deletion_protection = false, apply that
+change, and run the destroy again. To stop managing the vault without
+deleting it, remove it from state instead: a `removed` block with `lifecycle
+{ destroy = false }`, or `terraform state rm`.
+If `terraform show` lists a deposed object for this resource, a forced
+replacement created the new vault before deleting the old one
+(`create_before_destroy`), and the old one was kept. Configuration does not
+reach a deposed object, so turning deletion_protection off cannot release it.
+First note the ids of both objects from `terraform show`: once the resource
+is removed from state, Terraform no longer holds them. Remove the resource
+from state in one of the two ways above, which deletes nothing, and then run
+`terraform import` with the id of the vault to keep.
+Error: Agent is protected from deletion
+  with anthropic_beta_agent.reviewer,
+  on main.tf line 49, in resource "anthropic_beta_agent" "reviewer":
+  49:   deletion_protection = var.deletion_protection
+This plan destroys the agent, which archives it, and its deletion_protection
+is on. Archiving an agent cannot be undone, and it archives every deployment
+of the agent, which cannot be undone either. A new agent has a new id and
+needs new deployments. Deployments of an agent that lists this one as a
+subagent fail their next run.
+To let Terraform archive it, set deletion_protection = false, apply that
+change, and run the destroy again. To stop managing the agent without
+archiving it, remove it from state instead: a `removed` block with `lifecycle
+{ destroy = false }`, or `terraform state rm`.
+If `terraform show` lists a deposed object for this resource, a forced
+replacement created the new agent before archiving the old one
+(`create_before_destroy`), and the old one was kept. Configuration does not
+reach a deposed object, so turning deletion_protection off cannot release it.
+First note the ids of both objects from `terraform show`: once the resource
+is removed from state, Terraform no longer holds them. Remove the resource
+from state in one of the two ways above, which archives nothing, and then run
+`terraform import` with the id of the agent to keep.

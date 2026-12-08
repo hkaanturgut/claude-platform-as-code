@@ -1,0 +1,25 @@
+{
+  "type": "federation_issuer",
+  "id": "fdis_01RbxpDVALc2LQZQ7Eo97SN5",
+  "name": "github-actions",
+  "issuer_url": "https://token.actions.githubusercontent.com",
+  "jwks": {
+    "type": "discovery",
+    "discovery_base": null,
+    "ca_cert_pem": null
+  },
+  "check_jti": true,
+  "max_jwt_lifetime_seconds": 3600,
+  "jwks_polling_disabled_at": null,
+  "poll_status": {
+    "consecutive_failures": 0,
+    "last_fetched_at": "2026-12-08T10:48:42.668018Z",
+    "next_poll_at": "2026-12-08T11:03:44.089041Z"
+  },
+  "archived_at": null,
+  "created_by_actor_id": "user_REDACTED",
+  "archived_by_actor_id": null,
+  "updated_by_actor_id": null,
+  "created_at": "2026-12-08T10:48:42.002798Z",
+  "updated_at": "2026-12-08T10:48:42.002798Z"
+}

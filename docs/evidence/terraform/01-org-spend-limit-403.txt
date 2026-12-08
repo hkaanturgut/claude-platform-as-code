@@ -1,0 +1,9 @@
+$ terraform apply -var workspace_spend_limit_cents=500 -target='anthropic_beta_spend_limit.workspace'
+Error: Anthropic API error: 403 Forbidden
+  with anthropic_beta_spend_limit.workspace[0],
+  on main.tf line 74, in resource "anthropic_beta_spend_limit" "workspace":
+  74: resource "anthropic_beta_spend_limit" "workspace" {
+  Managing spend limits through the Admin API is not enabled for this
+  organization.
+error type: permission_error
+POST https://api.anthropic.com/v1/organizations/spend_limits

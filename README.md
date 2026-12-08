@@ -86,6 +86,77 @@ connect.
 CI uses local state on an ephemeral runner, so it plans only. Add a remote backend that's
 encrypted, versioned and locked before you let it apply.
 
+## What's deployed (evidence)
+
+Applied to a real Claude Console **team** organization on **2026-12-08** with provider `v0.1.0` and
+Terraform `1.12.2`. Each resource below is shown three ways: in Terraform state, read back from the
+Anthropic API with the `ant` CLI (independent of Terraform), and in the Claude Console.
+
+> User actor IDs are replaced with `user_REDACTED` and the organization UUID with `<org-id>`.
+> Resource IDs are kept as captured. Resources created by an admin can't do anything without a
+> credential, and the federation rule only accepts tokens from this repo's `main` branch.
+
+### Resources
+
+| # | Terraform address | ID | API read-back | Console |
+|---|---|---|---|---|
+| 1 | `anthropic_workspace.lab` | `wrkspc_01ST83aYE66JtKRsNeRfQj9q` | [api/ant-workspace.json](docs/evidence/api/ant-workspace.json) | [01-workspaces.png](docs/evidence/console/01-workspaces.png) |
+| 2 | `anthropic_service_account.ci` | `svac_01E2Ds89FbCp2SH53Rk9Romi` | [api/ant-service-account.json](docs/evidence/api/ant-service-account.json) | [02-service-account.png](docs/evidence/console/02-service-account.png) |
+| 3 | `anthropic_workspace_service_account.ci` | `svac_…` in `wrkspc_…` as `workspace_developer` | [api/ant-workspace-service-accounts.json](docs/evidence/api/ant-workspace-service-accounts.json) | (shown as Rules/Role on 02) |
+| 4 | `anthropic_federation_issuer.github` | `fdis_01RbxpDVALc2LQZQ7Eo97SN5` | [api/ant-federation-issuers.json](docs/evidence/api/ant-federation-issuers.json) | [03-federation-issuer.png](docs/evidence/console/03-federation-issuer.png) |
+| 5 | `anthropic_federation_rule.deploy` | `fdrl_01H92gRAGmZvG3xHdMumHSAs` | [api/ant-federation-rule.json](docs/evidence/api/ant-federation-rule.json) | [04-federation-rule.png](docs/evidence/console/04-federation-rule.png) |
+| 6 | `anthropic_beta_agent.reviewer` | `agent_018nwhB8Ev7KvpyWyX9RSQJN` (v1) | [api/ant-agent.json](docs/evidence/api/ant-agent.json) | [06-agent.png](docs/evidence/console/06-agent.png) |
+| 7 | `anthropic_beta_environment.locked` | `env_019zrzDbc1SfbsMG5XyFt2Gj` | [api/ant-environment.json](docs/evidence/api/ant-environment.json) | [07-environment.png](docs/evidence/console/07-environment.png) |
+| 8 | `anthropic_beta_vault.tools` | `vlt_011Chp8joNWbLUA7JJyo7KgS` | [api/ant-vault.json](docs/evidence/api/ant-vault.json) | [08-vault.png](docs/evidence/console/08-vault.png) |
+
+Rows 1–5 come from `01-org` with the `org:admin` login. Rows 6–8 come from `02-agents` with a login
+bound to the `agents-lab` workspace.
+
+#### Console
+
+![Workspaces: agents-lab with Terraform tags](docs/evidence/console/01-workspaces.png)
+![Service account agents-lab-ci, Developer role, 1 rule](docs/evidence/console/02-service-account.png)
+![Federation issuer github-actions, JWKS via discovery](docs/evidence/console/03-federation-issuer.png)
+![Federation rule agents-lab-deploy targeting agents-lab-ci](docs/evidence/console/04-federation-rule.png)
+![Agent iac-reviewer on claude-sonnet-5-5 in agents-lab](docs/evidence/console/06-agent.png)
+![Environment locked-down](docs/evidence/console/07-environment.png)
+![Credential vault agents-lab tools](docs/evidence/console/08-vault.png)
+
+### Terraform runs
+
+| Run | Result | Evidence |
+|---|---|---|
+| `01-org` apply | ✅ 5 added, 0 changed, 0 destroyed | [01-org-state-and-outputs.txt](docs/evidence/terraform/01-org-state-and-outputs.txt) |
+| `02-agents` apply | ✅ 3 added, 0 changed, 0 destroyed | [02-agents-state-and-outputs.txt](docs/evidence/terraform/02-agents-state-and-outputs.txt) |
+| Drift check, both stages | ✅ `plan -detailed-exitcode` exit 0, so the org matches the code | [01-org](docs/evidence/terraform/01-org-drift-check.txt), [02-agents](docs/evidence/terraform/02-agents-drift-check.txt) |
+| `02-agents` `plan -destroy` | 🛡️ Blocked at plan time by `deletion_protection` | [02-agents-destroy-blocked.txt](docs/evidence/terraform/02-agents-destroy-blocked.txt) |
+| `02-agents` with an org-level login | 🛑 Refused: an org credential can't be combined with `workspace_id` | [02-agents-org-credential-refused.txt](docs/evidence/terraform/02-agents-org-credential-refused.txt) |
+| Workspace spend limit | ❌ 403: not enabled for this organization (early access) | [01-org-spend-limit-403.txt](docs/evidence/terraform/01-org-spend-limit-403.txt) |
+
+### Keyless CI
+
+The `plan-agents` job ran on a push to `main` with **no Anthropic secret**. It exchanged its
+GitHub OIDC token through `agents-lab-deploy` and planned `02-agents` (3 to add, because the runner
+has no state). See [ci/plan-agents-keyless.txt](docs/evidence/ci/plan-agents-keyless.txt).
+
+The Console's *Authentication events* tab logs the exchange as a **Success** at
+`Dec 08 05:51:24 EST` (10:51:24Z). That's the same second the job's plan ran:
+
+![Federation authentication event: Success, rule agents-lab-deploy, service account agents-lab-ci](docs/evidence/console/05-federation-auth-event.png)
+
+### Read back from the API, not just from state
+
+A few things the API returned that the config doesn't set:
+
+| Field | Value | Note |
+|---|---|---|
+| agent `model.effort` | `high` | API default when only `model.id` is set |
+| agent `execution_identity.type` | `service_account` | |
+| environment `scope` | `organization` | Default scope, even though it was created with a workspace credential |
+| workspace `data_residency` | `us` / `unrestricted` / `global` | API defaults |
+| issuer `check_jti` | `true` | Replay protection, and the reason CI uses a profile file |
+| rule `token_lifetime_seconds` | `900` | Set here; the default is 3600 |
+
 ## Things that bit or surprised me
 
 | Finding | Detail |

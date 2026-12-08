@@ -1,0 +1,16 @@
+$ terraform plan -detailed-exitcode   # exit code: 0 (0 = no drift)
+anthropic_beta_vault.tools: Refreshing state... [id=vlt_011Chp8joNWbLUA7JJyo7KgS]
+data.anthropic_models.active: Reading...
+anthropic_beta_environment.locked: Refreshing state... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+data.anthropic_models.active: Read complete after 1s
+anthropic_beta_agent.reviewer: Refreshing state... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+No changes. Your infrastructure matches the configuration.
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Warning: Anthropic organization
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on versions.tf line 15, in provider "anthropic":
+  15: provider "anthropic" {
+This run reads and changes resources in workspace
+wrkspc_01ST83aYE66JtKRsNeRfQj9q of organization
+<org-id>.
