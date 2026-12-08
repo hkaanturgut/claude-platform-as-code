@@ -1,0 +1,11 @@
+{
+  "type": "skill",
+  "id": "skill_01CGuA5uv1wkdyk5pDT7HQL3",
+  "display_name": "tf-plan-risk",
+  "source": {
+    "type": "custom"
+  },
+  "latest_version_id": "skver_01BSvob8z4WoYcGkgDQabHTQ",
+  "created_at": "2026-12-08T11:21:20.029227Z",
+  "updated_at": "2026-12-08T11:21:20.029227Z"
+}

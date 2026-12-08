@@ -1,0 +1,35 @@
+{
+  "type": "federation_rule",
+  "id": "fdrl_01Q3B2aRn7FEnSKmp9ZfnaBz",
+  "name": "agents-lab-org-apply",
+  "description": "GitHub Actions org-admin environment applies 01-org. Bootstrap rule, managed in Console (API cannot create org:admin rules).",
+  "issuer_id": "fdis_01RbxpDVALc2LQZQ7Eo97SN5",
+  "issuer_name": "github-actions",
+  "match": {
+    "subject_prefix": "repo:hkaanturgut@113396342/claude-platform-as-code@1488317344:environment:org-admin",
+    "audience": "https://api.anthropic.com",
+    "claims": {
+      "ref": "refs/heads/main",
+      "repository_id": "1488317344",
+      "repository_owner_id": "113396342"
+    },
+    "condition": null
+  },
+  "attributes": null,
+  "target": {
+    "type": "service_account",
+    "service_account_id": "svac_01Q9zjvPxVBKp6WZRsYzdM5v",
+    "service_account_name": "agents-lab-org-ci"
+  },
+  "workspace_id": "wrkspc_01PTjZ925pUrBdrLY7tKWhW1",
+  "workspace_ids": ["wrkspc_01PTjZ925pUrBdrLY7tKWhW1"],
+  "applies_to_all_workspaces": false,
+  "oauth_scope": "org:admin",
+  "token_lifetime_seconds": 600,
+  "archived_at": null,
+  "created_by_actor_id": "user_REDACTED",
+  "archived_by_actor_id": null,
+  "updated_by_actor_id": "user_REDACTED",
+  "created_at": "2026-12-08T11:17:22.175844Z",
+  "updated_at": "2026-12-08T11:20:38.009972Z"
+}

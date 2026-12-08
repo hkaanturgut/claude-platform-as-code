@@ -1,0 +1,58 @@
+{
+  "agent": {
+    "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+    "type": "agent",
+    "version": 3
+  },
+  "archived_at": null,
+  "budget": {
+    "max_list_cost": {
+      "amount": "50",
+      "currency": "USD"
+    },
+    "type": "limit"
+  },
+  "created_at": "2026-12-08T11:21:21.510683Z",
+  "description": "Weekly risk review of the latest Terraform changes.",
+  "environment_id": "env_019zrzDbc1SfbsMG5XyFt2Gj",
+  "id": "depl_01U4EFyv6ud7Gn4inJuxuTTG",
+  "initial_events": [
+    {
+      "content": [
+        {
+          "text": "Review the Terraform changes merged to main in hkaanturgut/claude-platform-as-code during the last 7 days. Produce the tf-plan-risk table and record any new lesson in memory.",
+          "type": "text"
+        }
+      ],
+      "type": "user.message"
+    }
+  ],
+  "metadata": {},
+  "name": "weekly-iac-review",
+  "paused_reason": null,
+  "resources": [
+    {
+      "access": "read_write",
+      "instructions": "Repo conventions and lessons. Read first; append new lessons to lessons.md.",
+      "memory_store_id": "memstore_01JvEadGdMfdj2eFAuq1yCNf",
+      "type": "memory_store"
+    }
+  ],
+  "schedule": {
+    "expression": "0 9 * * 1",
+    "last_run_at": null,
+    "timezone": "America/Toronto",
+    "type": "cron",
+    "upcoming_runs_at": [
+      "2026-12-14T14:00:00Z",
+      "2026-12-21T14:00:00Z",
+      "2026-12-28T14:00:00Z",
+      "2027-01-04T14:00:00Z",
+      "2027-01-11T14:00:00Z"
+    ]
+  },
+  "status": "active",
+  "type": "deployment",
+  "updated_at": "2026-12-08T11:23:48.637736Z",
+  "vault_ids": ["vlt_011Chp8joNWbLUA7JJyo7KgS"]
+}

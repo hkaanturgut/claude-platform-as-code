@@ -1,0 +1,521 @@
+plan | Run ./.github/actions/anthropic-federation | dir="$RUNNER_TEMP/anthropic"
+plan | Run ./.github/actions/anthropic-federation |   + (if $ws == "" then {} else {workspace_id: $ws} end)' \
+plan | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_CONFIG_DIR=$dir"
+plan | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_PROFILE=ci"
+plan | Run terraform init -input=false | terraform init -input=false
+plan | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+plan | Run terraform init -input=false | env:
+plan | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+plan | Run terraform init -input=false |   ARM_USE_OIDC: true
+plan | Run terraform init -input=false |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
+plan | Run terraform init -input=false |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
+plan | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+plan | Run terraform init -input=false |   TF_VAR_organization_id: <org-id>
+plan | Run terraform init -input=false |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
+plan | Run terraform init -input=false |   TF_VAR_github_mcp_token_version: 0
+plan | Run terraform init -input=false |   ANTHROPIC_CONFIG_DIR: /home/runner/work/_temp/anthropic
+plan | Run terraform init -input=false |   ANTHROPIC_PROFILE: ci
+plan | Run terraform init -input=false | Initializing the backend...
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+plan | Run terraform init -input=false | use this backend unless the backend configuration changes.
+plan | Run terraform init -input=false | Initializing provider plugins...
+plan | Run terraform init -input=false | - Reusing previous version of anthropics/anthropic from the dependency lock file
+plan | Run terraform init -input=false | - Installing anthropics/anthropic v0.1.0...
+plan | Run terraform init -input=false | - Installed anthropics/anthropic v0.1.0 (self-signed, key ID A229288ECF8B0305)
+plan | Run terraform init -input=false | Partner and community providers are signed by their developers.
+plan | Run terraform init -input=false | If you'd like to know more about provider signing, you can read about it here:
+plan | Run terraform init -input=false | https://developer.hashicorp.com/terraform/cli/plugins/signing
+plan | Run terraform init -input=false | Terraform has made some changes to the provider dependency selections recorded
+plan | Run terraform init -input=false | in the .terraform.lock.hcl file. Review those changes and commit them to your
+plan | Run terraform init -input=false | version control system if they represent changes you intended to make.
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Terraform has been successfully initialized!
+plan | Run set +e | terraform plan -input=false -no-color -lock=false -detailed-exitcode | tee plan.txt
+plan | Run set +e | ec=${PIPESTATUS[0]}
+plan | Run set +e | [ "$ec" = 1 ] && exit 1
+plan | Run set +e | anthropic_beta_vault.tools: Refreshing state... [id=vlt_011Chp8joNWbLUA7JJyo7KgS]
+plan | Run set +e | data.anthropic_models.active: Reading...
+plan | Run set +e | anthropic_beta_environment.locked: Refreshing state... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+plan | Run set +e | data.anthropic_models.active: Read complete after 0s
+plan | Run set +e | anthropic_beta_agent.reviewer: Refreshing state... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+plan | Run set +e | Terraform used the selected providers to generate the following execution
+plan | Run set +e | Terraform will perform the following actions:
+plan | Run set +e |   # anthropic_beta_agent.reviewer will be updated in-place
+plan | Run set +e |       ~ description         = "Reviews Terraform plans for risky changes." -> "Reviews Terraform changes for risk, using the tf-plan-risk skill and Microsoft Learn."
+plan | Run set +e |         id                  = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+plan | Run set +e |       + mcp_servers         = [
+plan | Run set +e |               + url = {
+plan | Run set +e |                   + name = "microsoft-learn"
+plan | Run set +e |                   + url  = (sensitive value)
+plan | Run set +e |         name                = "iac-reviewer"
+plan | Run set +e |       + skills              = [
+plan | Run set +e |               + custom = {
+plan | Run set +e |                   + skill_id = (known after apply)
+plan | Run set +e |                   + version  = (known after apply)
+plan | Run set +e |       ~ system              = <<-EOT
+plan | Run set +e |           - You review Terraform plan output. Flag destroys, replacements, IAM widening,
+plan | Run set +e |           + You review Terraform changes in the hkaanturgut/claude-platform-as-code repo.
+plan | Run set +e |       ~ tools               = [
+plan | Run set +e |               ~ agent_toolset_20260401 = {
+plan | Run set +e |                   ~ configs        = [
+plan | Run set +e |                           + web_search = {
+plan | Run set +e |                               + enabled           = false
+plan | Run set +e |                               + permission_policy = (known after apply)
+plan | Run set +e |                           + web_fetch = {
+plan | Run set +e |                               + enabled           = false
+plan | Run set +e |                               + permission_policy = (known after apply)
+plan | Run set +e |                     # (1 unchanged attribute hidden)
+plan | Run set +e |               + mcp_toolset = {
+plan | Run set +e |                   + configs         = (known after apply)
+plan | Run set +e |                   + default_config  = (known after apply)
+plan | Run set +e |                   + mcp_server_name = "microsoft-learn"
+plan | Run set +e |       ~ updated_at          = "2026-12-08T10:53:44.544297Z" -> (known after apply)
+plan | Run set +e |       ~ version             = 1 -> (known after apply)
+plan | Run set +e |         # (5 unchanged attributes hidden)
+plan | Run set +e |   # anthropic_beta_deployment.weekly_review[0] will be created
+plan | Run set +e |       + agent          = {
+plan | Run set +e |           + agent = {
+plan | Run set +e |               + id      = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+plan | Run set +e |               + version = (known after apply)
+plan | Run set +e |       + archived_at    = (known after apply)
+plan | Run set +e |       + budget         = {
+plan | Run set +e |           + limit = {
+plan | Run set +e |               + max_list_cost = {
+plan | Run set +e |                   + amount   = "50"
+plan | Run set +e |                   + currency = "USD"
+plan | Run set +e |       + created_at     = (known after apply)
+plan | Run set +e |       + description    = "Weekly risk review of the latest Terraform changes."
+plan | Run set +e |       + environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+plan | Run set +e |       + id             = (known after apply)
+plan | Run set +e |       + initial_events = [
+plan | Run set +e |               + user_message = {
+plan | Run set +e |                   + content = [
+plan | Run set +e |                           + text = {
+plan | Run set +e |                               + text = "Review the Terraform changes merged to main in hkaanturgut/claude-platform-as-code during the last 7 days. Produce the tf-plan-risk table and record any new lesson in memory."
+plan | Run set +e |       + name           = "weekly-iac-review"
+plan | Run set +e |       + paused_reason  = (known after apply)
+plan | Run set +e |       + resources      = [
+plan | Run set +e |               + memory_store = {
+plan | Run set +e |                   + access          = "read_write"
+plan | Run set +e |                   + instructions    = "Repo conventions and lessons. Read first; append new lessons to lessons.md."
+plan | Run set +e |                   + memory_store_id = (known after apply)
+plan | Run set +e |       + schedule       = {
+plan | Run set +e |           + cron = {
+plan | Run set +e |               + expression       = "0 9 * * 1"
+plan | Run set +e |               + last_run_at      = (known after apply)
+plan | Run set +e |               + timezone         = "America/Toronto"
+plan | Run set +e |               + upcoming_runs_at = (known after apply)
+plan | Run set +e |       + status         = (known after apply)
+plan | Run set +e |       + updated_at     = (known after apply)
+plan | Run set +e |       + vault_ids      = [
+plan | Run set +e |   # anthropic_beta_environment.locked will be updated in-place
+plan | Run set +e |       ~ config              = {
+plan | Run set +e |           ~ cloud = {
+plan | Run set +e |               ~ networking = {
+plan | Run set +e |                   ~ limited = {
+plan | Run set +e |                       ~ allow_mcp_servers      = false -> true
+plan | Run set +e |                         # (2 unchanged attributes hidden)
+plan | Run set +e |                 # (1 unchanged attribute hidden)
+plan | Run set +e |       ~ description         = "No outbound access except hosts listed here." -> "Egress limited to the agent's MCP servers."
+plan | Run set +e |         id                  = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+plan | Run set +e |         name                = "locked-down"
+plan | Run set +e |       ~ updated_at          = "2026-12-08T10:53:44.621705Z" -> (known after apply)
+plan | Run set +e |         # (3 unchanged attributes hidden)
+plan | Run set +e |   # anthropic_beta_memory.seed["conventions.md"] will be created
+plan | Run set +e |       + content            = <<-EOT
+plan | Run set +e |             - Every resource that supports it keeps deletion_protection = true unless a PR explicitly tears it down.
+plan | Run set +e |       + content_sha256     = (known after apply)
+plan | Run set +e |       + content_size_bytes = (known after apply)
+plan | Run set +e |       + created_at         = (known after apply)
+plan | Run set +e |       + id                 = (known after apply)
+plan | Run set +e |       + memory_store_id    = (known after apply)
+plan | Run set +e |       + memory_version_id  = (known after apply)
+plan | Run set +e |       + path               = "/conventions.md"
+plan | Run set +e |       + updated_at         = (known after apply)
+plan | Run set +e |   # anthropic_beta_memory.seed["lessons.md"] will be created
+plan | Run set +e |       + content            = <<-EOT
+plan | Run set +e |       + content_sha256     = (known after apply)
+plan | Run set +e |       + content_size_bytes = (known after apply)
+plan | Run set +e |       + created_at         = (known after apply)
+plan | Run set +e |       + id                 = (known after apply)
+plan | Run set +e |       + memory_store_id    = (known after apply)
+plan | Run set +e |       + memory_version_id  = (known after apply)
+plan | Run set +e |       + path               = "/lessons.md"
+plan | Run set +e |       + updated_at         = (known after apply)
+plan | Run set +e |   # anthropic_beta_memory_store.playbook will be created
+plan | Run set +e |       + archived_at         = (known after apply)
+plan | Run set +e |       + created_at          = (known after apply)
+plan | Run set +e |       + deletion_protection = true
+plan | Run set +e |       + description         = "Repo conventions and lessons learned. Read before reviewing; append new lessons."
+plan | Run set +e |       + id                  = (known after apply)
+plan | Run set +e |       + name                = "iac-playbook"
+plan | Run set +e |       + updated_at          = (known after apply)
+plan | Run set +e |   # anthropic_skill.plan_risk will be created
+plan | Run set +e |       + created_at          = (known after apply)
+plan | Run set +e |       + deletion_protection = true
+plan | Run set +e |       + display_name        = (known after apply)
+plan | Run set +e |       + id                  = (known after apply)
+plan | Run set +e |       + latest_version_id   = (known after apply)
+plan | Run set +e |       + source              = (known after apply)
+plan | Run set +e |       + source_sha256       = {
+plan | Run set +e |           + "tf-plan-risk/SKILL.md"     = "b0e6c6db0e9256f031a205afb69f73987d3b9b79a92f66120bb45bae8b83156d"
+plan | Run set +e |           + "tf-plan-risk/reference.md" = "7b75569cb01c496d4486a72d707f0afa62f0a0bff7da48ea6dc65fcaf5b2ab78"
+plan | Run set +e |       + type                = (known after apply)
+plan | Run set +e |       + updated_at          = (known after apply)
+plan | Run set +e |           + path   = "tf-plan-risk/SKILL.md"
+plan | Run set +e |           + source = "./skills/tf-plan-risk/SKILL.md"
+plan | Run set +e |           + path   = "tf-plan-risk/reference.md"
+plan | Run set +e |           + source = "./skills/tf-plan-risk/reference.md"
+plan | Run set +e | Plan: 5 to add, 2 to change, 0 to destroy.
+plan | Run set +e |   ~ agent_version     = 1 -> (known after apply)
+plan | Run set +e |   + deployment_id     = (known after apply)
+plan | Run set +e |   + deployment_status = (known after apply)
+plan | Run set +e |   + memory_store_id   = (known after apply)
+plan | Run set +e |   + skill_id          = (known after apply)
+plan | Run set +e |   + upcoming_runs_at  = (known after apply)
+plan | Run set +e |   with provider["registry.terraform.io/anthropics/anthropic"],
+apply | Run ./.github/actions/anthropic-federation | dir="$RUNNER_TEMP/anthropic"
+apply | Run ./.github/actions/anthropic-federation |   + (if $ws == "" then {} else {workspace_id: $ws} end)' \
+apply | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_CONFIG_DIR=$dir"
+apply | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_PROFILE=ci"
+apply | Run terraform init -input=false | terraform init -input=false
+apply | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+apply | Run terraform init -input=false | env:
+apply | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+apply | Run terraform init -input=false |   ARM_USE_OIDC: true
+apply | Run terraform init -input=false |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
+apply | Run terraform init -input=false |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
+apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+apply | Run terraform init -input=false |   TF_VAR_organization_id: <org-id>
+apply | Run terraform init -input=false |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
+apply | Run terraform init -input=false |   TF_VAR_github_mcp_token_version: 0
+apply | Run terraform init -input=false |   ANTHROPIC_CONFIG_DIR: /home/runner/work/_temp/anthropic
+apply | Run terraform init -input=false |   ANTHROPIC_PROFILE: ci
+apply | Run terraform init -input=false | Initializing the backend...
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+apply | Run terraform init -input=false | use this backend unless the backend configuration changes.
+apply | Run terraform init -input=false | Initializing provider plugins...
+apply | Run terraform init -input=false | - Reusing previous version of anthropics/anthropic from the dependency lock file
+apply | Run terraform init -input=false | - Installing anthropics/anthropic v0.1.0...
+apply | Run terraform init -input=false | - Installed anthropics/anthropic v0.1.0 (self-signed, key ID A229288ECF8B0305)
+apply | Run terraform init -input=false | Partner and community providers are signed by their developers.
+apply | Run terraform init -input=false | If you'd like to know more about provider signing, you can read about it here:
+apply | Run terraform init -input=false | https://developer.hashicorp.com/terraform/cli/plugins/signing
+apply | Run terraform init -input=false | Terraform has made some changes to the provider dependency selections recorded
+apply | Run terraform init -input=false | in the .terraform.lock.hcl file. Review those changes and commit them to your
+apply | Run terraform init -input=false | version control system if they represent changes you intended to make.
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Terraform has been successfully initialized!
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform plan -input=false -no-color -out=tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform apply -input=false -no-color tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | shell: /usr/bin/bash -e {0}
+apply | Run terraform plan -input=false -no-color -out=tfplan | env:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_IN_AUTOMATION: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_USE_OIDC: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_organization_id: <org-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_github_mcp_token_version: 0
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ANTHROPIC_CONFIG_DIR: /home/runner/work/_temp/anthropic
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ANTHROPIC_PROFILE: ci
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_github_mcp_token: 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.anthropic_models.active: Reading...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_environment.locked: Refreshing state... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_vault.tools: Refreshing state... [id=vlt_011Chp8joNWbLUA7JJyo7KgS]
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.anthropic_models.active: Read complete after 0s
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_agent.reviewer: Refreshing state... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform used the selected providers to generate the following execution
+apply | Run terraform plan -input=false -no-color -out=tfplan | plan. Resource actions are indicated with the following symbols:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + create
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ update in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform will perform the following actions:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_agent.reviewer will be updated in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ resource "anthropic_beta_agent" "reviewer" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ description         = "Reviews Terraform plans for risky changes." -> "Reviews Terraform changes for risk, using the tf-plan-risk skill and Microsoft Learn."
+apply | Run terraform plan -input=false -no-color -out=tfplan |         id                  = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + mcp_servers         = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + url = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name = "microsoft-learn"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + url  = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |         name                = "iac-reviewer"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + skills              = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + custom = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + skill_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + version  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ system              = <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - You review Terraform plan output. Flag destroys, replacements, IAM widening,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - public network exposure and secrets in plain text. Answer with a short
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - risk table: resource, change, risk, why. Do not approve anything yourself.
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + You review Terraform changes in the hkaanturgut/claude-platform-as-code repo.
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + Use the tf-plan-risk skill for every review. Check Microsoft Learn for Azure
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + facts instead of guessing. Read /mnt/memory/iac-playbook before you start and
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + append any new lesson to lessons.md. Never approve anything yourself.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ tools               = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           ~ {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               ~ agent_toolset_20260401 = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   ~ configs        = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                       + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           + web_search = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               + enabled           = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               + permission_policy = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         },
+apply | Run terraform plan -input=false -no-color -out=tfplan |                       + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           + web_fetch = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               + enabled           = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               + permission_policy = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         },
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     # (1 unchanged attribute hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + mcp_toolset = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + configs         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + default_config  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + mcp_server_name = "microsoft-learn"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ updated_at          = "2026-12-08T10:53:44.544297Z" -> (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ version             = 1 -> (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |         # (5 unchanged attributes hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_deployment.weekly_review[0] will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "anthropic_beta_deployment" "weekly_review" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + agent          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + agent = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + id      = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + version = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + archived_at    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + budget         = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + limit = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + max_list_cost = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + amount   = "50"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + currency = "USD"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + created_at     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + description    = "Weekly risk review of the latest Terraform changes."
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id             = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + initial_events = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + user_message = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + content = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                       + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           + text = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               + text = "Review the Terraform changes merged to main in hkaanturgut/claude-platform-as-code during the last 7 days. Produce the tf-plan-risk table and record any new lesson in memory."
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         },
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name           = "weekly-iac-review"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + paused_reason  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resources      = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + memory_store = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + access          = "read_write"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + instructions    = "Repo conventions and lessons. Read first; append new lessons to lessons.md."
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + memory_store_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             },
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + schedule       = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + cron = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + expression       = "0 9 * * 1"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + last_run_at      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + timezone         = "America/Toronto"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + upcoming_runs_at = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + status         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + updated_at     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + vault_ids      = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "vlt_011Chp8joNWbLUA7JJyo7KgS",
+apply | Run terraform plan -input=false -no-color -out=tfplan |         ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_environment.locked will be updated in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ resource "anthropic_beta_environment" "locked" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ config              = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           ~ cloud = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               ~ networking = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   ~ limited = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                       ~ allow_mcp_servers      = false -> true
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         # (2 unchanged attributes hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 # (1 unchanged attribute hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ description         = "No outbound access except hosts listed here." -> "Egress limited to the agent's MCP servers."
+apply | Run terraform plan -input=false -no-color -out=tfplan |         id                  = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         name                = "locked-down"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       ~ updated_at          = "2026-12-08T10:53:44.621705Z" -> (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |         # (3 unchanged attributes hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_memory.seed["conventions.md"] will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "anthropic_beta_memory" "seed" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content            = <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |             Repo conventions for hkaanturgut/claude-platform-as-code:
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - 01-org runs with an org:admin identity; 02-agents with a workspace identity. Never mix them.
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - Every resource that supports it keeps deletion_protection = true unless a PR explicitly tears it down.
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - Secrets only through write-only (_wo) arguments fed by ephemeral variables.
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - Applies happen only from GitHub Actions on main, after a human approves the production environment.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content_sha256     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content_size_bytes = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + created_at         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + memory_store_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + memory_version_id  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + path               = "/conventions.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + updated_at         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_memory.seed["lessons.md"] will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "anthropic_beta_memory" "seed" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content            = <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |             Lessons learned (append new ones, newest last):
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - 2026-12-08: Workspace spend limits via the Admin API return 403 unless the org has early access.
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - 2026-12-08: An org:admin login can't be combined with provider workspace_id; the provider stops before planning.
+apply | Run terraform plan -input=false -no-color -out=tfplan |             - 2026-12-08: GitHub OIDC tokens carry a jti and are single-use; CI must use a federation profile file, not env vars.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content_sha256     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + content_size_bytes = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + created_at         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + memory_store_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + memory_version_id  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + path               = "/lessons.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + updated_at         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_beta_memory_store.playbook will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "anthropic_beta_memory_store" "playbook" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + archived_at         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + created_at          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + deletion_protection = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + description         = "Repo conventions and lessons learned. Read before reviewing; append new lessons."
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                = "iac-playbook"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + updated_at          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # anthropic_skill.plan_risk will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "anthropic_skill" "plan_risk" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + created_at          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + deletion_protection = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + display_name        = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_version_id   = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + source              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + source_sha256       = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "tf-plan-risk/SKILL.md"     = "b0e6c6db0e9256f031a205afb69f73987d3b9b79a92f66120bb45bae8b83156d"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "tf-plan-risk/reference.md" = "7b75569cb01c496d4486a72d707f0afa62f0a0bff7da48ea6dc65fcaf5b2ab78"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + type                = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + updated_at          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + file {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + path   = "tf-plan-risk/SKILL.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + source = "./skills/tf-plan-risk/SKILL.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + file {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + path   = "tf-plan-risk/reference.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + source = "./skills/tf-plan-risk/reference.md"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Plan: 5 to add, 2 to change, 0 to destroy.
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Changes to Outputs:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ agent_version     = 1 -> (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + deployment_id     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + deployment_status = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + memory_store_id   = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + skill_id          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + upcoming_runs_at  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Warning: Anthropic organization
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   with provider["registry.terraform.io/anthropics/anthropic"],
+apply | Run terraform plan -input=false -no-color -out=tfplan |   on versions.tf line 15, in provider "anthropic":
+apply | Run terraform plan -input=false -no-color -out=tfplan |   15: provider "anthropic" {
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | This run reads and changes resources in workspace
+apply | Run terraform plan -input=false -no-color -out=tfplan | wrkspc_01ST83aYE66JtKRsNeRfQj9q of organization
+apply | Run terraform plan -input=false -no-color -out=tfplan | <org-id>.
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory_store.playbook: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_skill.plan_risk: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_environment.locked: Modifying... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory_store.playbook: Creation complete after 0s [id=memstore_01JvEadGdMfdj2eFAuq1yCNf]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory.seed["conventions.md"]: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory.seed["lessons.md"]: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory.seed["lessons.md"]: Creation complete after 1s [id=mem_01EiiwjTdTQZfGBWG3bmLax3]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_memory.seed["conventions.md"]: Creation complete after 1s [id=mem_01CzTL54s7sTX4su76gjChLE]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_environment.locked: Modifications complete after 1s [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_skill.plan_risk: Creation complete after 1s [id=skill_01CGuA5uv1wkdyk5pDT7HQL3]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_agent.reviewer: Modifying... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_agent.reviewer: Modifications complete after 0s [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_deployment.weekly_review[0]: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | anthropic_beta_deployment.weekly_review[0]: Creation complete after 2s [id=depl_01U4EFyv6ud7Gn4inJuxuTTG]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Warning: Anthropic organization
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   with provider["registry.terraform.io/anthropics/anthropic"],
+apply | Run terraform plan -input=false -no-color -out=tfplan |   on versions.tf line 15, in provider "anthropic":
+apply | Run terraform plan -input=false -no-color -out=tfplan |   15: provider "anthropic" {
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | This run reads and changes resources in workspace
+apply | Run terraform plan -input=false -no-color -out=tfplan | wrkspc_01ST83aYE66JtKRsNeRfQj9q of organization
+apply | Run terraform plan -input=false -no-color -out=tfplan | <org-id>.
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Apply complete! Resources: 5 added, 2 changed, 0 destroyed.
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Outputs:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | agent_id = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
+apply | Run terraform plan -input=false -no-color -out=tfplan | agent_version = 2
+apply | Run terraform plan -input=false -no-color -out=tfplan | deployment_id = "depl_01U4EFyv6ud7Gn4inJuxuTTG"
+apply | Run terraform plan -input=false -no-color -out=tfplan | deployment_status = "active"
+apply | Run terraform plan -input=false -no-color -out=tfplan | environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+apply | Run terraform plan -input=false -no-color -out=tfplan | memory_store_id = "memstore_01JvEadGdMfdj2eFAuq1yCNf"
+apply | Run terraform plan -input=false -no-color -out=tfplan | skill_id = "skill_01CGuA5uv1wkdyk5pDT7HQL3"
+apply | Run terraform plan -input=false -no-color -out=tfplan | upcoming_runs_at = tolist([
+apply | Run terraform plan -input=false -no-color -out=tfplan |   "2026-12-14T14:00:00Z",
+apply | Run terraform plan -input=false -no-color -out=tfplan |   "2026-12-21T14:00:00Z",
+apply | Run terraform plan -input=false -no-color -out=tfplan |   "2026-12-28T14:00:00Z",
+apply | Run terraform plan -input=false -no-color -out=tfplan |   "2027-01-04T14:00:00Z",
+apply | Run terraform plan -input=false -no-color -out=tfplan |   "2027-01-11T14:00:00Z",
+apply | Run terraform plan -input=false -no-color -out=tfplan | ])
+apply | Run terraform plan -input=false -no-color -out=tfplan | vault_id = "vlt_011Chp8joNWbLUA7JJyo7KgS"

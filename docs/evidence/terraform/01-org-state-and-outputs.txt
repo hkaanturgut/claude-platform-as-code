@@ -2,16 +2,19 @@ $ terraform version
 Terraform v1.12.2
 on darwin_arm64
 
+# state: azurerm backend (stclaudetf2dc340ff/tfstate/01-org.tfstate)
 $ terraform state list
 data.anthropic_organization.this
 anthropic_federation_issuer.github
 anthropic_federation_rule.deploy
 anthropic_service_account.ci
+anthropic_service_account.org_ci
 anthropic_workspace.lab
 anthropic_workspace_service_account.ci
 
 $ terraform output
 federation_rule_id = "fdrl_01H92gRAGmZvG3xHdMumHSAs"
+org_ci_service_account_id = "svac_01Q9zjvPxVBKp6WZRsYzdM5v"
 organization_name = "hkaanturgut"
 service_account_id = "svac_01E2Ds89FbCp2SH53Rk9Romi"
 workspace_id = "wrkspc_01ST83aYE66JtKRsNeRfQj9q"

@@ -1,0 +1,22 @@
+{
+  "content_sha256": "7b7698cb6b2ad9b367cbd619346788fe5e828f71a11f85aef7e0fcc1594ca64c",
+  "content_size_bytes": 438,
+  "created_at": "2026-12-08T11:21:19.581526Z",
+  "id": "mem_01CzTL54s7sTX4su76gjChLE",
+  "memory_store_id": "memstore_01JvEadGdMfdj2eFAuq1yCNf",
+  "memory_version_id": "memver_0111jRhVReE73TpqfkM9HucW",
+  "path": "/conventions.md",
+  "type": "memory",
+  "updated_at": "2026-12-08T11:21:19.581526Z"
+}
+{
+  "content_sha256": "33d629973f46996830c77c4a7f45ed2fb302fcf66fabfd10c0d2b37a17991cf4",
+  "content_size_bytes": 380,
+  "created_at": "2026-12-08T11:21:19.580006Z",
+  "id": "mem_01EiiwjTdTQZfGBWG3bmLax3",
+  "memory_store_id": "memstore_01JvEadGdMfdj2eFAuq1yCNf",
+  "memory_version_id": "memver_01YW4hQ4vMD3e9k8YeLFv4qJ",
+  "path": "/lessons.md",
+  "type": "memory",
+  "updated_at": "2026-12-08T11:21:19.580006Z"
+}

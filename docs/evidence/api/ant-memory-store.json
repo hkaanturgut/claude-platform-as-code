@@ -1,0 +1,10 @@
+{
+  "archived_at": null,
+  "created_at": "2026-12-08T11:21:19.408566Z",
+  "description": "Repo conventions and lessons learned. Read before reviewing; append new lessons.",
+  "id": "memstore_01JvEadGdMfdj2eFAuq1yCNf",
+  "metadata": {},
+  "name": "iac-playbook",
+  "type": "memory_store",
+  "updated_at": "2026-12-08T11:21:19.408566Z"
+}

@@ -1,0 +1,49 @@
+plan-apply | Run ./.github/actions/anthropic-federation | dir="$RUNNER_TEMP/anthropic"
+plan-apply | Run ./.github/actions/anthropic-federation |   + (if $ws == "" then {} else {workspace_id: $ws} end)' \
+plan-apply | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_CONFIG_DIR=$dir"
+plan-apply | Run ./.github/actions/anthropic-federation |   echo "ANTHROPIC_PROFILE=ci"
+plan-apply | Run terraform init -input=false | terraform init -input=false
+plan-apply | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+plan-apply | Run terraform init -input=false | env:
+plan-apply | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+plan-apply | Run terraform init -input=false |   ARM_USE_OIDC: true
+plan-apply | Run terraform init -input=false |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
+plan-apply | Run terraform init -input=false |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
+plan-apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+plan-apply | Run terraform init -input=false |   TF_VAR_organization_id: <org-id>
+plan-apply | Run terraform init -input=false |   TF_VAR_github_repository_id: 1488317344
+plan-apply | Run terraform init -input=false |   TF_VAR_github_repository_owner_id: 113396342
+plan-apply | Run terraform init -input=false |   TF_VAR_admin_profile: ci
+plan-apply | Run terraform init -input=false |   ANTHROPIC_CONFIG_DIR: /home/runner/work/_temp/anthropic
+plan-apply | Run terraform init -input=false |   ANTHROPIC_PROFILE: ci
+plan-apply | Run terraform init -input=false | Initializing the backend...
+plan-apply | Run terraform init -input=false | 
+plan-apply | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+plan-apply | Run terraform init -input=false | use this backend unless the backend configuration changes.
+plan-apply | Run terraform init -input=false | Initializing provider plugins...
+plan-apply | Run terraform init -input=false | - Reusing previous version of anthropics/anthropic from the dependency lock file
+plan-apply | Run terraform init -input=false | - Installing anthropics/anthropic v0.1.0...
+plan-apply | Run terraform init -input=false | - Installed anthropics/anthropic v0.1.0 (self-signed, key ID A229288ECF8B0305)
+plan-apply | Run terraform init -input=false | Partner and community providers are signed by their developers.
+plan-apply | Run terraform init -input=false | If you'd like to know more about provider signing, you can read about it here:
+plan-apply | Run terraform init -input=false | https://developer.hashicorp.com/terraform/cli/plugins/signing
+plan-apply | Run terraform init -input=false | Terraform has made some changes to the provider dependency selections recorded
+plan-apply | Run terraform init -input=false | in the .terraform.lock.hcl file. Review those changes and commit them to your
+plan-apply | Run terraform init -input=false | version control system if they represent changes you intended to make.
+plan-apply | Run terraform init -input=false | 
+plan-apply | Run terraform init -input=false | Terraform has been successfully initialized!
+plan-apply | Run set +e | terraform plan -input=false -no-color -detailed-exitcode -out=tfplan | tee plan.txt
+plan-apply | Run set +e | ec=${PIPESTATUS[0]}
+plan-apply | Run set +e | [ "$ec" = 1 ] && exit 1
+plan-apply | Run set +e | if [ "$ec" = 2 ]; then terraform apply -input=false -no-color tfplan; fi
+plan-apply | Run set +e | anthropic_federation_issuer.github: Refreshing state... [id=fdis_01RbxpDVALc2LQZQ7Eo97SN5]
+plan-apply | Run set +e | anthropic_service_account.org_ci: Refreshing state... [id=svac_01Q9zjvPxVBKp6WZRsYzdM5v]
+plan-apply | Run set +e | anthropic_service_account.ci: Refreshing state... [id=svac_01E2Ds89FbCp2SH53Rk9Romi]
+plan-apply | Run set +e | data.anthropic_organization.this: Reading...
+plan-apply | Run set +e | anthropic_workspace.lab: Refreshing state... [id=wrkspc_01ST83aYE66JtKRsNeRfQj9q]
+plan-apply | Run set +e | data.anthropic_organization.this: Read complete after 0s [id=<org-id>]
+plan-apply | Run set +e | anthropic_workspace_service_account.ci: Refreshing state... [id=svac_01E2Ds89FbCp2SH53Rk9Romi]
+plan-apply | Run set +e | anthropic_federation_rule.deploy: Refreshing state... [id=fdrl_01H92gRAGmZvG3xHdMumHSAs]
+plan-apply | Run set +e | No changes. Your infrastructure matches the configuration.
+plan-apply | Run set +e | Terraform has compared your real infrastructure against your configuration
+plan-apply | Run set +e |   with provider["registry.terraform.io/anthropics/anthropic"],

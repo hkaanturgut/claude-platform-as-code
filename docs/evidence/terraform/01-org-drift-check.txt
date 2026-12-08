@@ -1,8 +1,9 @@
 $ terraform plan -detailed-exitcode   # exit code: 0 (0 = no drift)
-anthropic_federation_issuer.github: Refreshing state... [id=fdis_01RbxpDVALc2LQZQ7Eo97SN5]
-anthropic_workspace.lab: Refreshing state... [id=wrkspc_01ST83aYE66JtKRsNeRfQj9q]
+anthropic_service_account.org_ci: Refreshing state... [id=svac_01Q9zjvPxVBKp6WZRsYzdM5v]
 anthropic_service_account.ci: Refreshing state... [id=svac_01E2Ds89FbCp2SH53Rk9Romi]
+anthropic_federation_issuer.github: Refreshing state... [id=fdis_01RbxpDVALc2LQZQ7Eo97SN5]
 data.anthropic_organization.this: Reading...
+anthropic_workspace.lab: Refreshing state... [id=wrkspc_01ST83aYE66JtKRsNeRfQj9q]
 data.anthropic_organization.this: Read complete after 0s [id=<org-id>]
 anthropic_workspace_service_account.ci: Refreshing state... [id=svac_01E2Ds89FbCp2SH53Rk9Romi]
 anthropic_federation_rule.deploy: Refreshing state... [id=fdrl_01H92gRAGmZvG3xHdMumHSAs]

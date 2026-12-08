@@ -1,9 +1,14 @@
 $ terraform plan -detailed-exitcode   # exit code: 0 (0 = no drift)
 anthropic_beta_vault.tools: Refreshing state... [id=vlt_011Chp8joNWbLUA7JJyo7KgS]
+anthropic_beta_memory_store.playbook: Refreshing state... [id=memstore_01JvEadGdMfdj2eFAuq1yCNf]
+anthropic_skill.plan_risk: Refreshing state... [id=skill_01CGuA5uv1wkdyk5pDT7HQL3]
 data.anthropic_models.active: Reading...
 anthropic_beta_environment.locked: Refreshing state... [id=env_019zrzDbc1SfbsMG5XyFt2Gj]
+anthropic_beta_memory.seed["conventions.md"]: Refreshing state... [id=mem_01CzTL54s7sTX4su76gjChLE]
+anthropic_beta_memory.seed["lessons.md"]: Refreshing state... [id=mem_01EiiwjTdTQZfGBWG3bmLax3]
 data.anthropic_models.active: Read complete after 1s
 anthropic_beta_agent.reviewer: Refreshing state... [id=agent_018nwhB8Ev7KvpyWyX9RSQJN]
+anthropic_beta_deployment.weekly_review[0]: Refreshing state... [id=depl_01U4EFyv6ud7Gn4inJuxuTTG]
 No changes. Your infrastructure matches the configuration.
 Terraform has compared your real infrastructure against your configuration
 and found no differences, so no changes are needed.

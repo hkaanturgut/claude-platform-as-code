@@ -2,14 +2,31 @@ $ terraform version
 Terraform v1.12.2
 on darwin_arm64
 
+# state: azurerm backend (stclaudetf2dc340ff/tfstate/02-agents.tfstate)
 $ terraform state list
 data.anthropic_models.active
 anthropic_beta_agent.reviewer
+anthropic_beta_deployment.weekly_review[0]
 anthropic_beta_environment.locked
+anthropic_beta_memory.seed["conventions.md"]
+anthropic_beta_memory.seed["lessons.md"]
+anthropic_beta_memory_store.playbook
 anthropic_beta_vault.tools
+anthropic_skill.plan_risk
 
 $ terraform output
 agent_id = "agent_018nwhB8Ev7KvpyWyX9RSQJN"
-agent_version = 1
+agent_version = 3
+deployment_id = "depl_01U4EFyv6ud7Gn4inJuxuTTG"
+deployment_status = "active"
 environment_id = "env_019zrzDbc1SfbsMG5XyFt2Gj"
+memory_store_id = "memstore_01JvEadGdMfdj2eFAuq1yCNf"
+skill_id = "skill_01CGuA5uv1wkdyk5pDT7HQL3"
+upcoming_runs_at = tolist([
+  "2026-12-14T14:00:00Z",
+  "2026-12-21T14:00:00Z",
+  "2026-12-28T14:00:00Z",
+  "2027-01-04T14:00:00Z",
+  "2027-01-11T14:00:00Z",
+])
 vault_id = "vlt_011Chp8joNWbLUA7JJyo7KgS"

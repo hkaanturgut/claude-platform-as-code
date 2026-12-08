@@ -1,0 +1,201 @@
+[
+  {
+    "archived_at": null,
+    "created_at": "2026-12-08T10:53:44.544297Z",
+    "description": "Reviews Terraform changes for risk, using the tf-plan-risk skill and Microsoft Learn.",
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+    "mcp_servers": [
+      {
+        "name": "microsoft-learn",
+        "type": "url",
+        "url": "https://learn.microsoft.com/api/mcp"
+      }
+    ],
+    "metadata": {
+      "managed_by": "terraform"
+    },
+    "model": {
+      "effort": {
+        "type": "high"
+      },
+      "id": "claude-sonnet-5-5",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "iac-reviewer",
+    "skills": [
+      {
+        "skill_id": "skill_01CGuA5uv1wkdyk5pDT7HQL3",
+        "type": "custom",
+        "version": "latest"
+      }
+    ],
+    "system": "You review Terraform changes in the hkaanturgut/claude-platform-as-code repo.\nUse the tf-plan-risk skill for every review. Check Microsoft Learn for Azure\nfacts instead of guessing. Read /mnt/memory/iac-playbook before you start and\nappend any new lesson to lessons.md. Never approve anything yourself.\n",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": false,
+            "name": "web_search",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_search"
+          },
+          {
+            "enabled": false,
+            "name": "web_fetch",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_fetch",
+            "url_sources": null
+          }
+        ],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      },
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "mcp_server_name": "microsoft-learn",
+        "type": "mcp_toolset"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-08T11:23:48.171228Z",
+    "version": 3
+  },
+  {
+    "archived_at": null,
+    "created_at": "2026-12-08T10:53:44.544297Z",
+    "description": "Reviews Terraform changes for risk, using the tf-plan-risk skill and Microsoft Learn.",
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+    "mcp_servers": [
+      {
+        "name": "microsoft-learn",
+        "type": "url",
+        "url": "https://learn.microsoft.com/api/mcp"
+      }
+    ],
+    "metadata": {
+      "managed_by": "terraform"
+    },
+    "model": {
+      "effort": {
+        "type": "high"
+      },
+      "id": "claude-sonnet-5-5",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "iac-reviewer",
+    "skills": [
+      {
+        "skill_id": "skill_01CGuA5uv1wkdyk5pDT7HQL3",
+        "type": "custom",
+        "version": "latest"
+      }
+    ],
+    "system": "You review Terraform changes in the hkaanturgut/claude-platform-as-code repo.\nUse the tf-plan-risk skill for every review. Check Microsoft Learn for Azure\nfacts instead of guessing. Read /mnt/memory/iac-playbook before you start and\nappend any new lesson to lessons.md. Never approve anything yourself.\n",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": false,
+            "name": "web_search",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_search"
+          },
+          {
+            "enabled": false,
+            "name": "web_fetch",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "web_fetch",
+            "url_sources": null
+          }
+        ],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      },
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "mcp_server_name": "microsoft-learn",
+        "type": "mcp_toolset"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-08T11:21:20.318250Z",
+    "version": 2
+  },
+  {
+    "archived_at": null,
+    "created_at": "2026-12-08T10:53:44.544297Z",
+    "description": "Reviews Terraform plans for risky changes.",
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+    "mcp_servers": [],
+    "metadata": {
+      "managed_by": "terraform"
+    },
+    "model": {
+      "effort": {
+        "type": "high"
+      },
+      "id": "claude-sonnet-5-5",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "iac-reviewer",
+    "skills": [],
+    "system": "You review Terraform plan output. Flag destroys, replacements, IAM widening,\npublic network exposure and secrets in plain text. Answer with a short\nrisk table: resource, change, risk, why. Do not approve anything yourself.\n",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-08T10:53:44.544297Z",
+    "version": 1
+  }
+]
