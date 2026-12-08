@@ -9,6 +9,7 @@ An end-to-end, enterprise-style setup for a **Claude Platform** organization and
 - **GitHub Actions applies the changes.** No laptop runs `apply`, and no long-lived key is stored anywhere.
 - Terraform state is in **Azure Blob Storage**, reached through Entra ID and OIDC.
 - Claude Platform credentials come from **Workload Identity Federation**: a short-lived token for each job.
+- Claude Platform **traces** go to Azure Monitor through an OpenTelemetry collector, and a Standard Webhooks receiver is ready for platform events. Both run on Azure Container Apps.
 
 Companion repo for the blog post at https://www.hkaanturgut.com/blog/.
 
@@ -46,8 +47,24 @@ Anthropic doesn't publish service icons.
 | Agents | `anthropic_beta_environment.locked` | Cloud sandbox: no package registries, no hosts, only the agent's MCP servers | Agents → Environments |
 | Agents | `anthropic_beta_deployment.weekly_review` | Runs every Monday at 09:00 America/Toronto with the vault and memory store mounted, capped at **$0.50 list cost per session** | Agents → Deployments |
 
+| Org | `anthropic_beta_telemetry_destination.otel` | Metadata-only traces for `agents-lab`, sent to the OTel collector. The `authorization` header is **write-only** (`headers_wo`) | Settings → OpenTelemetry |
+| Org | `anthropic_beta_organization_webhook.org` | Opt-in (`enable_org_webhook`). This org gets **404** from the API, see [Findings](#findings) | Settings → Webhooks |
+| Azure | `03-observability` | Log Analytics, App Insights, Key Vault (RBAC, write-only secrets), managed identity, Container Apps `otel-collector` (OTLP/HTTP + bearer → Azure Monitor) and `webhook-receiver` (stdlib Python, Standard Webhooks signatures) | Azure portal |
+
 Not covered, because they need **Claude Enterprise**: RBAC groups, plugin marketplaces and Claude
-Tag. Webhooks and telemetry destinations are next on the list (see [Roadmap](#roadmap)).
+Tag.
+
+### Observability path
+
+```
+Claude Platform ──OTLP/HTTPS + Bearer (write-only header)──▶ otel-collector ──▶ App Insights ──▶ Log Analytics
+Claude Platform ──Standard Webhooks (HMAC, 5-min window)───▶ webhook-receiver ─(stdout JSON)─▶ Log Analytics
+GitHub secret ──TF_VAR (ephemeral)──▶ Key Vault (value_wo) ──KV reference + managed identity──▶ Container Apps
+```
+
+No secret is stored in any Terraform state file. The OTLP token goes from a GitHub secret into Key
+Vault through `value_wo`, and into the Claude Platform through `headers_wo`. Both containers read
+their secrets as Key Vault references through a user-assigned managed identity.
 
 ## How the pipeline gets its credentials
 
@@ -55,11 +72,15 @@ Tag. Webhooks and telemetry destinations are next on the list (see [Roadmap](#ro
 |---|---|---|---|---|
 | `ci.yml` validate | none | none | none | none |
 | `agents.yml` plan | `plan` | Entra federated credential | rule `agents-lab-deploy` → `workspace:developer` | none |
-| `agents.yml` apply | `production` | Entra federated credential | rule `agents-lab-deploy` → `workspace:developer` | required reviewer* |
-| `org.yml` plan + apply | `org-admin` | Entra federated credential | Console rule `agents-lab-org-apply` → `org:admin` | required reviewer* |
+| `agents.yml` apply | `production` | Entra federated credential | rule `agents-lab-deploy` → `workspace:developer` | required reviewer |
+| `org.yml` plan + apply | `org-admin` | Entra federated credential | Console rule `agents-lab-org-apply` → `org:admin` | required reviewer |
+| `observability.yml` plan | `plan` | Entra: Contributor + RBAC Admin + KV Secrets Officer on the observability RG **only** | none | none |
+| `observability.yml` apply | `production` | as above | none | required reviewer |
 
-\* Required reviewers on GitHub environments need a public repo or a paid plan. They're configured
-once this repo is public. Until then, the environments are limited to `main` by branch policy.
+`production` and `org-admin` require a reviewer and only accept deployments from `main`. `main`
+requires a pull request with green `validate` checks for all three stages. Required reviewers need
+a public repo or a paid plan, so the earliest applies (while the repo was private) ran without
+one.
 
 Each job requests a GitHub OIDC token twice: once with audience `api://AzureADTokenExchange` for
 the state backend (`ARM_USE_OIDC=true`), and once with audience `https://api.anthropic.com` for the
@@ -102,6 +123,12 @@ CI:
    | `ANTHROPIC_ORG_FEDERATION_RULE_ID` | the Console rule's ID |
    | `GH_MCP_TOKEN_VERSION` | `0` = no GitHub MCP. Set it to `1` and add secret `GH_MCP_TOKEN` (fine-grained, read-only) to enable it |
 
+   And one **secret**, generated so the value is never printed:
+   `openssl rand -base64 36 | tr -d '\n=+/' | gh secret set OTLP_BEARER_TOKEN`
+5. **Managed Agents webhook (Console-only):** Settings → Webhooks → workspace `agents-lab` → URL
+   `<webhook_base_url>/agents`. Copy the one-time `whsec_…` secret straight into Key Vault:
+   `pbpaste | az keyvault secret set --vault-name <kv> --name agents-webhook-secret --file /dev/stdin`
+
 From then on, every change is a pull request.
 
 ## Evidence
@@ -116,6 +143,16 @@ replaced with `user_REDACTED` and the org UUID with `<org-id>`.
 | `org (01-org)`, environment `org-admin`, `org:admin` federation token | ✅ `No changes. Your infrastructure matches the configuration.` ([log](docs/evidence/ci/org-plan-apply.txt)) |
 | `agents (02-agents)`, plan → apply in `production`, `workspace:developer` federation token | ✅ `Apply complete! Resources: 5 added, 2 changed, 0 destroyed.`: skill, memory store, 2 memories, deployment; agent and environment updated ([log](docs/evidence/ci/agents-apply.txt)) |
 | `agents (02-agents)`, MCP permission fix | ✅ `0 added, 2 changed`: agent moved to **version 3**, and the deployment followed it ([log](docs/evidence/ci/agents-apply-mcp-fix.txt)) |
+| `observability (03-observability)` #1 | ❌ 11 of 12 created, then `MANIFEST_UNKNOWN`: collector tag `0.115.0` is no longer published ([log](docs/evidence/ci/observability-apply-1-image-404.txt)) |
+| `observability` #2, after pinning `0.166.0` | ❌ `a resource with the ID … already exists`: the failed create left an orphaned container app outside state ([log](docs/evidence/ci/observability-apply-2-orphan.txt)) |
+| `observability` #3, after deleting the orphan | ✅ `1 added, 2 changed` ([log](docs/evidence/ci/observability-apply-3-success.txt)) |
+| `org (01-org)`, telemetry + org webhook | ⚠️ Telemetry destination created. Org webhook got `404 Not Found` ([log](docs/evidence/ci/org-telemetry-and-webhook-404.txt)) |
+| `org (01-org)`, after making the webhook opt-in | ✅ `No changes` ([log](docs/evidence/ci/org-after-webhook-optin.txt)) |
+
+> **Who approved:** while the owner was away, Claude Code approved four environment gates through
+> the GitHub API on his explicit instruction, with a comment on each approval saying so
+> ([approvals](docs/evidence/ci/environment-approvals.txt)). In a real team, a different person
+> approves, and `prevent_self_review` is on.
 
 The Console shows that the CI service account created the deployment, not a person:
 
@@ -137,6 +174,8 @@ The Console shows that the CI service account created the deployment, not a pers
 | Environment `locked-down` | `env_019zrzDbc1SfbsMG5XyFt2Gj` | [json](docs/evidence/api/ant-environment.json) | [png](docs/evidence/console/07-environment.png) |
 | Vault `agents-lab tools` | `vlt_011Chp8joNWbLUA7JJyo7KgS` | [json](docs/evidence/api/ant-vault.json) | [png](docs/evidence/console/08-vault.png) |
 | Deployment `weekly-iac-review` | `depl_01U4EFyv6ud7Gn4inJuxuTTG` | [json](docs/evidence/api/ant-deployment.json) | [png](docs/evidence/console/10-deployment.png) |
+| Telemetry destination `agents-lab-azure-monitor` | `tdst_011ChpDGcQY84ta4dHkWNs6L` | [json](docs/evidence/api/ant-telemetry-destination.json): `header_names: ["authorization"]`, value never returned | [png](docs/evidence/console/14-telemetry-test-passed.png) |
+| Azure observability resources | `rg-claude-platform-observability` | [az resource list](docs/evidence/azure/observability-resources.txt) | (portal) |
 
 <details>
 <summary>Console screenshots</summary>
@@ -164,6 +203,9 @@ The Console shows that the CI service account created the deployment, not a pers
 | Org-level login + `workspace_id` | 🛑 Provider refuses before planning | [txt](docs/evidence/terraform/02-agents-org-credential-refused.txt) |
 | Workspace spend limit via API | ❌ 403: early access only | [txt](docs/evidence/terraform/01-org-spend-limit-403.txt) |
 | Keyless token exchange | ✅ Logged as Success in the Console | [png](docs/evidence/console/05-federation-auth-event.png) |
+| **Telemetry end to end** | ✅ Console "Send test" passed, and the `anthropic.test` span arrived in App Insights with `cloud_RoleName = claude-platform` | [probes + KQL](docs/evidence/azure/observability-probes.txt) · [png](docs/evidence/console/14-telemetry-test-passed.png) |
+| Collector auth | ✅ No token → 401, wrong token → 401 | [probes](docs/evidence/azure/observability-probes.txt) |
+| Webhook receiver | ✅ `/healthz` 200, unsigned POST → 401. Signature tests: valid, rotation, tampered, stale, missing secret | [probes](docs/evidence/azure/observability-probes.txt) |
 
 ## Findings
 
@@ -178,6 +220,11 @@ The Console shows that the CI service account created the deployment, not a pers
 | Deployments can cap spend for each session | `budget.limit.max_list_cost`, in list price, so the cap fires at or before the real charge. |
 | State holds plaintext | Prompts, tool schemas, memory content, skill files and MCP URLs all end up in state, so the backend is encrypted, versioned and Entra-only. `_wo` values never land in state. |
 | Workspace spend limits | 403 "not enabled for this organization": early access only. |
+| Organization webhooks API | `GET` and `POST /v1/organizations/webhooks` return **404** for this team org. The API isn't enabled for it yet, so the resource is opt-in. |
+| Managed Agents webhooks | Workspace-scoped and **Console-only**: no API, no Terraform resource. The signing secret is shown once, so it goes straight into Key Vault from the clipboard. |
+| Telemetry headers are write-only | The API returns only `header_names`. Changing the token means bumping `headers_wo_version`. |
+| A failed Container App create leaves an orphan | Azure kept the `Failed` app, and the next apply hit "already exists". Delete it or `terraform import` it before re-applying. |
+| Pin real image tags | `otel/opentelemetry-collector-contrib:0.115.0` is gone from Docker Hub. Check that a tag exists before pinning it. |
 
 ## Cost
 
@@ -185,12 +232,12 @@ The Console shows that the CI service account created the deployment, not a pers
 - The weekly deployment starts a session each Monday. Each run is capped at **$0.50 list cost**, and
   it needs API credits in the org; without them the run fails. Turn it off with
   `enable_schedule = false`.
-- Azure: one ZRS storage account holding a few KB of state, a few cents a month.
+- Azure: one ZRS storage account holding a few KB of state, a few cents a month. The observability stage is two scale-to-zero Container Apps, a Key Vault and small Log Analytics ingestion, a few dollars a month at most.
 
 ## Roadmap
 
-- Organization webhook (`anthropic_beta_organization_webhook`) delivered to an Azure Function
-- Telemetry destination (`anthropic_beta_telemetry_destination`) feeding an OpenTelemetry collector and then Azure Monitor
+- Turn on the organization webhook once the API is enabled for the org
+- Switch telemetry to `full_content` for one debugging session, then back
 - PR plan comments, once there's a read-only workspace scope
 
 ## Tear down

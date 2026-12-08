@@ -1,0 +1,20 @@
+# Live probes, 2026-12-08T11:59:03Z
+$ curl -X POST https://<otel-collector>/v1/traces            (no token)
+401
+$ curl -X POST https://<otel-collector>/v1/traces -H 'authorization: Bearer wrong'
+401
+$ curl https://<webhook-receiver>/healthz
+ok 200
+$ curl -X POST https://<webhook-receiver>/org   (unsigned)
+401
+
+# App Insights: span delivered by the Claude Platform after Console > OpenTelemetry > Send test
+union requests, dependencies | where name == 'anthropic.test'
+['timestamp', 'itemType', 'name', 'cloud_RoleName', 'operation_Id']
+['2026-12-08T11:55:05.6098493Z', 'dependency', 'anthropic.test', 'claude-platform', '753a41c045d21bd0117fbbc176ad05f1']
+
+# Collector startup (Container Apps logs)
+2026-12-08T11:52:10.2231370Z stderr F 2026-12-08T11:52:10.222Z	info	service@v0.166.0/service.go:234	Starting otelcol-con
+2026-12-08T11:52:10.2231603Z stderr F 2026-12-08T11:52:10.222Z	info	extensions/extensions.go:43	Starting extensions...	{
+2026-12-08T11:52:10.2307862Z stderr F 2026-12-08T11:52:10.222Z	info	healthcheckextension@v0.166.0/healthcheckextension.g
+2026-12-08T11:52:10.2312337Z stderr F 2026-12-08T11:52:10.231Z	info	otlpreceiver@v0.166.0/otlp.go:205	Starting HTTP serv

@@ -1,0 +1,959 @@
+plan | Run terraform init -input=false | terraform init -input=false
+plan | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+plan | Run terraform init -input=false | env:
+plan | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+plan | Run terraform init -input=false |   ARM_USE_OIDC: true
+plan | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+plan | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+plan | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
+plan | Run terraform init -input=false |   TF_VAR_otlp_bearer_token: ***
+plan | Run terraform init -input=false | Initializing the backend...
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+plan | Run terraform init -input=false | use this backend unless the backend configuration changes.
+plan | Run terraform init -input=false | Initializing provider plugins...
+plan | Run terraform init -input=false | - Reusing previous version of hashicorp/azurerm from the dependency lock file
+plan | Run terraform init -input=false | - Reusing previous version of hashicorp/time from the dependency lock file
+plan | Run terraform init -input=false | - Installing hashicorp/azurerm v4.81.0...
+plan | Run terraform init -input=false | - Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+plan | Run terraform init -input=false | - Installing hashicorp/time v0.14.2...
+plan | Run terraform init -input=false | - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Terraform has been successfully initialized!
+plan | Run set +e | terraform plan -input=false -no-color -lock=false -detailed-exitcode | tee plan.txt
+plan | Run set +e | ec=${PIPESTATUS[0]}
+plan | Run set +e | [ "$ec" = 1 ] && exit 1
+plan | Run set +e | data.azurerm_client_config.current: Reading...
+plan | Run set +e | data.azurerm_resource_group.obs: Reading...
+plan | Run set +e | data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD1jNWViNTUwNy0yNjBhLTRhZTItYThmNy01Y2FlNjhmNTBlMTE7b2JqZWN0SWQ9NzdkMGE3MjgtODA5ZC00M2FlLWE4ODAtN2E0NWU1YzdiNGRjO3N1YnNjcmlwdGlvbklkPWZjNGIzOWM1LWFkYWQtNGRlMC1hOTFhLTA2ZGQwOGFhMmU4Zjt0ZW5hbnRJZD1mZmUzZDRmYi0yYzFhLTRiZWUtYmUyZi00YjZlNzhmMTgyYzk=]
+plan | Run set +e | data.azurerm_resource_group.obs: Read complete after 0s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability]
+plan | Run set +e | Terraform used the selected providers to generate the following execution
+plan | Run set +e | Terraform will perform the following actions:
+plan | Run set +e |   # azurerm_application_insights.obs will be created
+plan | Run set +e |       + app_id                                = (known after apply)
+plan | Run set +e |       + application_type                      = "other"
+plan | Run set +e |       + connection_string                     = (sensitive value)
+plan | Run set +e |       + daily_data_cap_in_gb                  = 100
+plan | Run set +e |       + daily_data_cap_notifications_disabled = (known after apply)
+plan | Run set +e |       + daily_data_cap_notifications_enabled  = (known after apply)
+plan | Run set +e |       + disable_ip_masking                    = (known after apply)
+plan | Run set +e |       + force_customer_storage_for_profiler   = false
+plan | Run set +e |       + id                                    = (known after apply)
+plan | Run set +e |       + instrumentation_key                   = (sensitive value)
+plan | Run set +e |       + internet_ingestion_enabled            = true
+plan | Run set +e |       + internet_query_enabled                = true
+plan | Run set +e |       + ip_masking_enabled                    = (known after apply)
+plan | Run set +e |       + local_authentication_disabled         = (known after apply)
+plan | Run set +e |       + local_authentication_enabled          = (known after apply)
+plan | Run set +e |       + location                              = "canadacentral"
+plan | Run set +e |       + name                                  = "appi-claude-platform-6bf4df"
+plan | Run set +e |       + resource_group_name                   = "rg-claude-platform-observability"
+plan | Run set +e |       + retention_in_days                     = 90
+plan | Run set +e |       + sampling_percentage                   = 100
+plan | Run set +e |       + tags                                  = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |       + workspace_id                          = (known after apply)
+plan | Run set +e |   # azurerm_container_app.collector will be created
+plan | Run set +e |       + container_app_environment_id  = (known after apply)
+plan | Run set +e |       + custom_domain_verification_id = (sensitive value)
+plan | Run set +e |       + id                            = (known after apply)
+plan | Run set +e |       + latest_revision_fqdn          = (known after apply)
+plan | Run set +e |       + latest_revision_name          = (known after apply)
+plan | Run set +e |       + location                      = (known after apply)
+plan | Run set +e |       + name                          = "otel-collector"
+plan | Run set +e |       + outbound_ip_addresses         = (known after apply)
+plan | Run set +e |       + resource_group_name           = "rg-claude-platform-observability"
+plan | Run set +e |       + revision_mode                 = "Single"
+plan | Run set +e |       + tags                          = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |           + identity_ids = (known after apply)
+plan | Run set +e |           + principal_id = (known after apply)
+plan | Run set +e |           + tenant_id    = (known after apply)
+plan | Run set +e |           + type         = "UserAssigned"
+plan | Run set +e |           + allow_insecure_connections = false
+plan | Run set +e |           + custom_domain              = (known after apply)
+plan | Run set +e |           + external_enabled           = true
+plan | Run set +e |           + fqdn                       = (known after apply)
+plan | Run set +e |           + target_port                = 4318
+plan | Run set +e |           + transport                  = "http"
+plan | Run set +e |               + latest_revision = true
+plan | Run set +e |               + percentage      = 100
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           + cooldown_period_in_seconds       = 300
+plan | Run set +e |           + max_replicas                     = 1
+plan | Run set +e |           + min_replicas                     = 0
+plan | Run set +e |           + polling_interval_in_seconds      = 30
+plan | Run set +e |           + revision_suffix                  = (known after apply)
+plan | Run set +e |           + termination_grace_period_seconds = 0
+plan | Run set +e |               + args              = [
+plan | Run set +e |                   + "--config=env:OTELCOL_CONFIG",
+plan | Run set +e |               + cpu               = 0.25
+plan | Run set +e |               + ephemeral_storage = (known after apply)
+plan | Run set +e |               + image             = "otel/opentelemetry-collector-contrib:0.115.0"
+plan | Run set +e |               + memory            = "0.5Gi"
+plan | Run set +e |               + name              = "otelcol"
+plan | Run set +e |                   + name  = "OTELCOL_CONFIG"
+plan | Run set +e |                   + value = <<-EOT
+plan | Run set +e |                         # OpenTelemetry Collector: OTLP/HTTP in (bearer-token auth) -> Azure Monitor out.
+plan | Run set +e |                   + name        = "OTLP_BEARER_TOKEN"
+plan | Run set +e |                   + secret_name = "otlp-bearer-token"
+plan | Run set +e |                   + name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+plan | Run set +e |                   + secret_name = "appinsights-connection-string"
+plan | Run set +e |   # azurerm_container_app.receiver will be created
+plan | Run set +e |       + container_app_environment_id  = (known after apply)
+plan | Run set +e |       + custom_domain_verification_id = (sensitive value)
+plan | Run set +e |       + id                            = (known after apply)
+plan | Run set +e |       + latest_revision_fqdn          = (known after apply)
+plan | Run set +e |       + latest_revision_name          = (known after apply)
+plan | Run set +e |       + location                      = (known after apply)
+plan | Run set +e |       + name                          = "webhook-receiver"
+plan | Run set +e |       + outbound_ip_addresses         = (known after apply)
+plan | Run set +e |       + resource_group_name           = "rg-claude-platform-observability"
+plan | Run set +e |       + revision_mode                 = "Single"
+plan | Run set +e |       + tags                          = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |           + identity_ids = (known after apply)
+plan | Run set +e |           + principal_id = (known after apply)
+plan | Run set +e |           + tenant_id    = (known after apply)
+plan | Run set +e |           + type         = "UserAssigned"
+plan | Run set +e |           + allow_insecure_connections = false
+plan | Run set +e |           + custom_domain              = (known after apply)
+plan | Run set +e |           + external_enabled           = true
+plan | Run set +e |           + fqdn                       = (known after apply)
+plan | Run set +e |           + target_port                = 8080
+plan | Run set +e |           + transport                  = "http"
+plan | Run set +e |               + latest_revision = true
+plan | Run set +e |               + percentage      = 100
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           + cooldown_period_in_seconds       = 300
+plan | Run set +e |           + max_replicas                     = 1
+plan | Run set +e |           + min_replicas                     = 0
+plan | Run set +e |           + polling_interval_in_seconds      = 30
+plan | Run set +e |           + revision_suffix                  = (known after apply)
+plan | Run set +e |           + termination_grace_period_seconds = 0
+plan | Run set +e |               + args              = [
+plan | Run set +e |                         TOLERANCE_SECONDS = 5 * 60
+plan | Run set +e |                         MAX_BODY = 1 << 20
+plan | Run set +e |                         SECRETS = {
+plan | Run set +e |                             print(json.dumps({"ts": time.time(), **fields}), flush=True)
+plan | Run set +e |                                 ts = int(timestamp)
+plan | Run set +e |                             except ValueError:
+plan | Run set +e |                             key = base64.b64decode(secret.removeprefix("whsec_"))
+plan | Run set +e |                             signed = f"{msg_id}.{timestamp}.".encode() + body
+plan | Run set +e |                             expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+plan | Run set +e |                             # Header holds space-separated "v1,<sig>" entries (several during secret rotation).
+plan | Run set +e |                                 version, _, sig = part.partition(",")
+plan | Run set +e |                                 if version == "v1" and hmac.compare_digest(sig, expected):
+plan | Run set +e |                             def _reply(self, code: int, text: str = "") -> None:
+plan | Run set +e |                             def do_GET(self):  # noqa: N802
+plan | Run set +e |                                 self._reply(200 if self.path == "/healthz" else 404, "ok" if self.path == "/healthz" else "")
+plan | Run set +e |                             def do_POST(self):  # noqa: N802
+plan | Run set +e |                                 env_name = SECRETS.get(self.path)
+plan | Run set +e |                                 length = int(self.headers.get("content-length") or 0)
+plan | Run set +e |                                 body = self.rfile.read(length)
+plan | Run set +e |                                 ok = verify(
+plan | Run set +e |                                     log(source=self.path.strip("/"), verified=False, webhook_id=self.headers.get("webhook-id"))
+plan | Run set +e |                                     event = json.loads(body)
+plan | Run set +e |                                 except json.JSONDecodeError:
+plan | Run set +e |                                 data = event.get("data") or {}
+plan | Run set +e |                                     source=self.path.strip("/"),
+plan | Run set +e |                                     verified=True,
+plan | Run set +e |                                     webhook_id=self.headers.get("webhook-id"),
+plan | Run set +e |                                     event_type=event.get("type") or data.get("type"),
+plan | Run set +e |                                     object_id=data.get("id"),
+plan | Run set +e |                                     event=event,
+plan | Run set +e |                             def log_message(self, *_):  # keep stdout to our JSON lines
+plan | Run set +e |                         if __name__ == "__main__":
+plan | Run set +e |                             port = int(os.environ.get("PORT", "8080"))
+plan | Run set +e |                             log(msg="listening", port=port, routes=sorted(SECRETS))
+plan | Run set +e |               + command           = [
+plan | Run set +e |               + cpu               = 0.25
+plan | Run set +e |               + ephemeral_storage = (known after apply)
+plan | Run set +e |               + image             = "python:3.12-slim"
+plan | Run set +e |               + memory            = "0.5Gi"
+plan | Run set +e |               + name              = "receiver"
+plan | Run set +e |                   + name        = "ORG_WEBHOOK_SECRET"
+plan | Run set +e |                   + secret_name = "org-webhook-secret"
+plan | Run set +e |                   + name        = "AGENTS_WEBHOOK_SECRET"
+plan | Run set +e |                   + secret_name = "agents-webhook-secret"
+plan | Run set +e |                   + failure_count_threshold          = 3
+plan | Run set +e |                   + initial_delay                    = 1
+plan | Run set +e |                   + interval_seconds                 = 10
+plan | Run set +e |                   + path                             = "/healthz"
+plan | Run set +e |                   + port                             = 8080
+plan | Run set +e |                   + termination_grace_period_seconds = (known after apply)
+plan | Run set +e |                   + timeout                          = 1
+plan | Run set +e |                   + transport                        = "HTTP"
+plan | Run set +e |   # azurerm_container_app_environment.obs will be created
+plan | Run set +e |       + custom_domain_verification_id    = (known after apply)
+plan | Run set +e |       + default_domain                   = (known after apply)
+plan | Run set +e |       + docker_bridge_cidr               = (known after apply)
+plan | Run set +e |       + id                               = (known after apply)
+plan | Run set +e |       + internal_load_balancer_enabled   = false
+plan | Run set +e |       + location                         = "canadacentral"
+plan | Run set +e |       + log_analytics_workspace_id       = (known after apply)
+plan | Run set +e |       + logs_destination                 = (known after apply)
+plan | Run set +e |       + mutual_tls_enabled               = false
+plan | Run set +e |       + name                             = "cae-claude-observability"
+plan | Run set +e |       + platform_reserved_cidr           = (known after apply)
+plan | Run set +e |       + platform_reserved_dns_ip_address = (known after apply)
+plan | Run set +e |       + public_network_access            = (known after apply)
+plan | Run set +e |       + resource_group_name              = "rg-claude-platform-observability"
+plan | Run set +e |       + static_ip_address                = (known after apply)
+plan | Run set +e |       + tags                             = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |       + zone_redundancy_enabled          = false
+plan | Run set +e |   # azurerm_key_vault.obs will be created
+plan | Run set +e |       + access_policy                 = (known after apply)
+plan | Run set +e |       + enable_rbac_authorization     = (known after apply)
+plan | Run set +e |       + id                            = (known after apply)
+plan | Run set +e |       + location                      = "canadacentral"
+plan | Run set +e |       + name                          = "kv-claudeobs-6bf4df"
+plan | Run set +e |       + public_network_access_enabled = true
+plan | Run set +e |       + purge_protection_enabled      = false
+plan | Run set +e |       + rbac_authorization_enabled    = true
+plan | Run set +e |       + resource_group_name           = "rg-claude-platform-observability"
+plan | Run set +e |       + sku_name                      = "standard"
+plan | Run set +e |       + soft_delete_retention_days    = 7
+plan | Run set +e |       + tags                          = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |       + tenant_id                     = "<tenant-id>"
+plan | Run set +e |       + vault_uri                     = (known after apply)
+plan | Run set +e |   # azurerm_key_vault_secret.otlp_token will be created
+plan | Run set +e |       + id                      = (known after apply)
+plan | Run set +e |       + key_vault_id            = (known after apply)
+plan | Run set +e |       + name                    = "otlp-bearer-token"
+plan | Run set +e |       + resource_id             = (known after apply)
+plan | Run set +e |       + resource_versionless_id = (known after apply)
+plan | Run set +e |       + value_wo                = (write-only attribute)
+plan | Run set +e |       + value_wo_version        = 1
+plan | Run set +e |       + version                 = (known after apply)
+plan | Run set +e |       + versionless_id          = (known after apply)
+plan | Run set +e |   # azurerm_key_vault_secret.webhook["agents-webhook-secret"] will be created
+plan | Run set +e |       + id                      = (known after apply)
+plan | Run set +e |       + key_vault_id            = (known after apply)
+plan | Run set +e |       + name                    = "agents-webhook-secret"
+plan | Run set +e |       + resource_id             = (known after apply)
+plan | Run set +e |       + resource_versionless_id = (known after apply)
+plan | Run set +e |       + value_wo                = (write-only attribute)
+plan | Run set +e |       + value_wo_version        = 1
+plan | Run set +e |       + version                 = (known after apply)
+plan | Run set +e |       + versionless_id          = (known after apply)
+plan | Run set +e |   # azurerm_key_vault_secret.webhook["org-webhook-secret"] will be created
+plan | Run set +e |       + id                      = (known after apply)
+plan | Run set +e |       + key_vault_id            = (known after apply)
+plan | Run set +e |       + name                    = "org-webhook-secret"
+plan | Run set +e |       + resource_id             = (known after apply)
+plan | Run set +e |       + resource_versionless_id = (known after apply)
+plan | Run set +e |       + value_wo                = (write-only attribute)
+plan | Run set +e |       + value_wo_version        = 1
+plan | Run set +e |       + version                 = (known after apply)
+plan | Run set +e |       + versionless_id          = (known after apply)
+plan | Run set +e |   # azurerm_log_analytics_workspace.obs will be created
+plan | Run set +e |       + allow_resource_only_permissions = true
+plan | Run set +e |       + daily_quota_gb                  = -1
+plan | Run set +e |       + id                              = (known after apply)
+plan | Run set +e |       + internet_ingestion_enabled      = true
+plan | Run set +e |       + internet_query_enabled          = true
+plan | Run set +e |       + local_authentication_disabled   = (known after apply)
+plan | Run set +e |       + local_authentication_enabled    = true
+plan | Run set +e |       + location                        = "canadacentral"
+plan | Run set +e |       + name                            = "log-claude-platform-6bf4df"
+plan | Run set +e |       + primary_shared_key              = (sensitive value)
+plan | Run set +e |       + resource_group_name             = "rg-claude-platform-observability"
+plan | Run set +e |       + retention_in_days               = 30
+plan | Run set +e |       + secondary_shared_key            = (sensitive value)
+plan | Run set +e |       + sku                             = "PerGB2018"
+plan | Run set +e |       + tags                            = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |       + workspace_id                    = (known after apply)
+plan | Run set +e |   # azurerm_role_assignment.apps_kv will be created
+plan | Run set +e |       + condition_version                = (known after apply)
+plan | Run set +e |       + id                               = (known after apply)
+plan | Run set +e |       + name                             = (known after apply)
+plan | Run set +e |       + principal_id                     = (known after apply)
+plan | Run set +e |       + principal_type                   = (known after apply)
+plan | Run set +e |       + role_definition_id               = (known after apply)
+plan | Run set +e |       + role_definition_name             = "Key Vault Secrets User"
+plan | Run set +e |       + scope                            = (known after apply)
+plan | Run set +e |       + skip_service_principal_aad_check = (known after apply)
+plan | Run set +e |   # azurerm_user_assigned_identity.apps will be created
+plan | Run set +e |       + client_id           = (known after apply)
+plan | Run set +e |       + id                  = (known after apply)
+plan | Run set +e |       + location            = "canadacentral"
+plan | Run set +e |       + name                = "id-claude-observability"
+plan | Run set +e |       + principal_id        = (known after apply)
+plan | Run set +e |       + resource_group_name = "rg-claude-platform-observability"
+plan | Run set +e |       + tags                = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |       + tenant_id           = (known after apply)
+plan | Run set +e |   # time_sleep.rbac will be created
+plan | Run set +e |       + create_duration = "60s"
+plan | Run set +e |       + id              = (known after apply)
+plan | Run set +e | Plan: 12 to add, 0 to change, 0 to destroy.
+plan | Run set +e |   + application_insights_name  = "appi-claude-platform-6bf4df"
+plan | Run set +e |   + key_vault_name             = "kv-claudeobs-6bf4df"
+plan | Run set +e |   + log_analytics_workspace_id = (known after apply)
+plan | Run set +e |   + otlp_endpoint_url          = (known after apply)
+plan | Run set +e |   + webhook_base_url           = (known after apply)
+apply | Run terraform init -input=false | terraform init -input=false
+apply | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+apply | Run terraform init -input=false | env:
+apply | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+apply | Run terraform init -input=false |   ARM_USE_OIDC: true
+apply | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
+apply | Run terraform init -input=false |   TF_VAR_otlp_bearer_token: ***
+apply | Run terraform init -input=false | Initializing the backend...
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+apply | Run terraform init -input=false | use this backend unless the backend configuration changes.
+apply | Run terraform init -input=false | Initializing provider plugins...
+apply | Run terraform init -input=false | - Reusing previous version of hashicorp/azurerm from the dependency lock file
+apply | Run terraform init -input=false | - Reusing previous version of hashicorp/time from the dependency lock file
+apply | Run terraform init -input=false | - Installing hashicorp/azurerm v4.81.0...
+apply | Run terraform init -input=false | - Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+apply | Run terraform init -input=false | - Installing hashicorp/time v0.14.2...
+apply | Run terraform init -input=false | - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Terraform has been successfully initialized!
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform plan -input=false -no-color -out=tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform apply -input=false -no-color tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | shell: /usr/bin/bash -e {0}
+apply | Run terraform plan -input=false -no-color -out=tfplan | env:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_IN_AUTOMATION: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_USE_OIDC: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_SUBSCRIPTION_ID: <subscription-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_otlp_bearer_token: ***
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_client_config.current: Reading...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_resource_group.obs: Reading...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD1jNWViNTUwNy0yNjBhLTRhZTItYThmNy01Y2FlNjhmNTBlMTE7b2JqZWN0SWQ9NzdkMGE3MjgtODA5ZC00M2FlLWE4ODAtN2E0NWU1YzdiNGRjO3N1YnNjcmlwdGlvbklkPWZjNGIzOWM1LWFkYWQtNGRlMC1hOTFhLTA2ZGQwOGFhMmU4Zjt0ZW5hbnRJZD1mZmUzZDRmYi0yYzFhLTRiZWUtYmUyZi00YjZlNzhmMTgyYzk=]
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_resource_group.obs: Read complete after 0s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform used the selected providers to generate the following execution
+apply | Run terraform plan -input=false -no-color -out=tfplan | plan. Resource actions are indicated with the following symbols:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + create
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform will perform the following actions:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_application_insights.obs will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_application_insights" "obs" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + app_id                                = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + application_type                      = "other"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + connection_string                     = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + daily_data_cap_in_gb                  = 100
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + daily_data_cap_notifications_disabled = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + daily_data_cap_notifications_enabled  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + disable_ip_masking                    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + force_customer_storage_for_profiler   = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                                    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + instrumentation_key                   = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + internet_ingestion_enabled            = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + internet_query_enabled                = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + ip_masking_enabled                    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + local_authentication_disabled         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + local_authentication_enabled          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                              = "canadacentral"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                                  = "appi-claude-platform-6bf4df"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name                   = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + retention_in_days                     = 90
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + sampling_percentage                   = 100
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                                  = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + workspace_id                          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app.collector will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_container_app" "collector" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + container_app_environment_id  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + custom_domain_verification_id = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_fqdn          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_name          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                          = "otel-collector"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + outbound_ip_addresses         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name           = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + revision_mode                 = "Single"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + identity {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + identity_ids = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + principal_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + tenant_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + type         = "UserAssigned"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + ingress {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + allow_insecure_connections = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + custom_domain              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + external_enabled           = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + fqdn                       = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + target_port                = 4318
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + transport                  = "http"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + traffic_weight {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + latest_revision = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + percentage      = 100
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + template {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + cooldown_period_in_seconds       = 300
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + max_replicas                     = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + min_replicas                     = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + polling_interval_in_seconds      = 30
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + revision_suffix                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + termination_grace_period_seconds = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + container {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + args              = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + "--config=env:OTELCOL_CONFIG",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + cpu               = 0.25
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + ephemeral_storage = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + image             = "otel/opentelemetry-collector-contrib:0.115.0"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + memory            = "0.5Gi"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + name              = "otelcol"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name  = "OTELCOL_CONFIG"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + value = <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         # OpenTelemetry Collector: OTLP/HTTP in (bearer-token auth) -> Azure Monitor out.
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         extensions:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           bearertokenauth:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             token: ${env:OTLP_BEARER_TOKEN}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           health_check:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             endpoint: 0.0.0.0:13133
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         receivers:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           otlp:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             protocols:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               http:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 endpoint: 0.0.0.0:4318
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 auth:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                   authenticator: bearertokenauth
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         processors:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           batch: {}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         exporters:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           azuremonitor:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             connection_string: ${env:APPLICATIONINSIGHTS_CONNECTION_STRING}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         service:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           extensions: [bearertokenauth, health_check]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           pipelines:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             traces:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               receivers: [otlp]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               processors: [batch]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               exporters: [azuremonitor]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "OTLP_BEARER_TOKEN"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "otlp-bearer-token"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "appinsights-connection-string"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app.receiver will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_container_app" "receiver" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + container_app_environment_id  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + custom_domain_verification_id = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_fqdn          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_name          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                          = "webhook-receiver"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + outbound_ip_addresses         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name           = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + revision_mode                 = "Single"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + identity {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + identity_ids = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + principal_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + tenant_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + type         = "UserAssigned"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + ingress {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + allow_insecure_connections = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + custom_domain              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + external_enabled           = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + fqdn                       = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + target_port                = 8080
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + transport                  = "http"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + traffic_weight {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + latest_revision = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + percentage      = 100
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + template {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + cooldown_period_in_seconds       = 300
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + max_replicas                     = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + min_replicas                     = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + polling_interval_in_seconds      = 30
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + revision_suffix                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + termination_grace_period_seconds = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + container {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + args              = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         """Claude Platform webhook receiver (Standard Webhooks).
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         Stdlib only, so it runs on the stock python image with no build step.
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         Routes:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           POST /org     organization webhooks   (secret: ORG_WEBHOOK_SECRET)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           POST /agents  Managed Agents webhooks (secret: AGENTS_WEBHOOK_SECRET)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           GET  /healthz
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         Every verified event is logged as one JSON line; Container Apps ships stdout to
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         Log Analytics (ContainerAppConsoleLogs_CL).
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         """
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import base64
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import hashlib
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import hmac
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import json
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import os
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import sys
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         import time
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         TOLERANCE_SECONDS = 5 * 60
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         MAX_BODY = 1 << 20
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         SECRETS = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             "/org": "ORG_WEBHOOK_SECRET",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             "/agents": "AGENTS_WEBHOOK_SECRET",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         def log(**fields):
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             print(json.dumps({"ts": time.time(), **fields}), flush=True)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         def verify(secret: str, msg_id: str, timestamp: str, body: bytes, signature_header: str) -> bool:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             if not (secret and msg_id and timestamp and signature_header):
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 return False
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             try:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 ts = int(timestamp)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             except ValueError:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 return False
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             if abs(time.time() - ts) > TOLERANCE_SECONDS:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 return False
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             key = base64.b64decode(secret.removeprefix("whsec_"))
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             signed = f"{msg_id}.{timestamp}.".encode() + body
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             # Header holds space-separated "v1,<sig>" entries (several during secret rotation).
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             for part in signature_header.split():
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 version, _, sig = part.partition(",")
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 if version == "v1" and hmac.compare_digest(sig, expected):
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     return True
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             return False
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         class Handler(BaseHTTPRequestHandler):
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             def _reply(self, code: int, text: str = "") -> None:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self.send_response(code)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self.send_header("content-type", "text/plain")
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self.end_headers()
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self.wfile.write(text.encode())
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             def do_GET(self):  # noqa: N802
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self._reply(200 if self.path == "/healthz" else 404, "ok" if self.path == "/healthz" else "")
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             def do_POST(self):  # noqa: N802
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 env_name = SECRETS.get(self.path)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 if env_name is None:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     return self._reply(404)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 length = int(self.headers.get("content-length") or 0)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 if length > MAX_BODY:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     return self._reply(413)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 body = self.rfile.read(length)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 ok = verify(
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     os.environ.get(env_name, ""),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     self.headers.get("webhook-id", ""),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     self.headers.get("webhook-timestamp", ""),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     body,
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     self.headers.get("webhook-signature", ""),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 )
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 if not ok:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     log(source=self.path.strip("/"), verified=False, webhook_id=self.headers.get("webhook-id"))
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     return self._reply(401)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 try:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     event = json.loads(body)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 except json.JSONDecodeError:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     return self._reply(400)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 data = event.get("data") or {}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 log(
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     source=self.path.strip("/"),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     verified=True,
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     webhook_id=self.headers.get("webhook-id"),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     event_type=event.get("type") or data.get("type"),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     object_id=data.get("id"),
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                     event=event,
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 )
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 self._reply(200)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             def log_message(self, *_):  # keep stdout to our JSON lines
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 pass
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         if __name__ == "__main__":
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             port = int(os.environ.get("PORT", "8080"))
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             log(msg="listening", port=port, routes=sorted(SECRETS))
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             sys.exit(0)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     EOT,
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + command           = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + "python",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + "-u",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + "-c",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + cpu               = 0.25
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + ephemeral_storage = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + image             = "python:3.12-slim"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + memory            = "0.5Gi"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + name              = "receiver"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "ORG_WEBHOOK_SECRET"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "org-webhook-secret"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "AGENTS_WEBHOOK_SECRET"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "agents-webhook-secret"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + liveness_probe {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + failure_count_threshold          = 3
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + initial_delay                    = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + interval_seconds                 = 10
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + path                             = "/healthz"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + port                             = 8080
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + termination_grace_period_seconds = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + timeout                          = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + transport                        = "HTTP"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app_environment.obs will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_container_app_environment" "obs" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + custom_domain_verification_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + default_domain                   = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + docker_bridge_cidr               = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                               = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + internal_load_balancer_enabled   = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                         = "canadacentral"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + log_analytics_workspace_id       = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + logs_destination                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + mutual_tls_enabled               = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                             = "cae-claude-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + platform_reserved_cidr           = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + platform_reserved_dns_ip_address = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + public_network_access            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name              = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + static_ip_address                = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                             = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + zone_redundancy_enabled          = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_key_vault.obs will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_key_vault" "obs" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + access_policy                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + enable_rbac_authorization     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                      = "canadacentral"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                          = "kv-claudeobs-6bf4df"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + public_network_access_enabled = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + purge_protection_enabled      = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + rbac_authorization_enabled    = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name           = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + sku_name                      = "standard"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + soft_delete_retention_days    = 7
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tenant_id                     = "<tenant-id>"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + vault_uri                     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + contact (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + network_acls (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_key_vault_secret.otlp_token will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_key_vault_secret" "otlp_token" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + key_vault_id            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                    = "otlp-bearer-token"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_id             = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_versionless_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo                = (write-only attribute)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo_version        = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + version                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + versionless_id          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_key_vault_secret.webhook["agents-webhook-secret"] will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_key_vault_secret" "webhook" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + key_vault_id            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                    = "agents-webhook-secret"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_id             = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_versionless_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo                = (write-only attribute)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo_version        = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + version                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + versionless_id          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_key_vault_secret.webhook["org-webhook-secret"] will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_key_vault_secret" "webhook" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + key_vault_id            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                    = "org-webhook-secret"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_id             = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_versionless_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo                = (write-only attribute)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + value_wo_version        = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + version                 = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + versionless_id          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_log_analytics_workspace.obs will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_log_analytics_workspace" "obs" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + allow_resource_only_permissions = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + daily_quota_gb                  = -1
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + internet_ingestion_enabled      = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + internet_query_enabled          = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + local_authentication_disabled   = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + local_authentication_enabled    = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                        = "canadacentral"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                            = "log-claude-platform-6bf4df"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + primary_shared_key              = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name             = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + retention_in_days               = 30
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secondary_shared_key            = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + sku                             = "PerGB2018"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                            = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + workspace_id                    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_role_assignment.apps_kv will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_role_assignment" "apps_kv" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + condition_version                = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                               = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                             = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + principal_id                     = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + principal_type                   = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + role_definition_id               = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + role_definition_name             = "Key Vault Secrets User"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + scope                            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + skip_service_principal_aad_check = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_user_assigned_identity.apps will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_user_assigned_identity" "apps" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + client_id           = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location            = "canadacentral"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                = "id-claude-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + principal_id        = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tenant_id           = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # time_sleep.rbac will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "time_sleep" "rbac" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + create_duration = "60s"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Plan: 12 to add, 0 to change, 0 to destroy.
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Changes to Outputs:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + application_insights_name  = "appi-claude-platform-6bf4df"
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + key_vault_name             = "kv-claudeobs-6bf4df"
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + log_analytics_workspace_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + otlp_endpoint_url          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + webhook_base_url           = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_user_assigned_identity.apps: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_user_assigned_identity.apps: Creation complete after 3s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [00m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Still creating... [00m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [00m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Still creating... [00m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [00m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Still creating... [00m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Creation complete after 45s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.OperationalInsights/workspaces/log-claude-platform-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_application_insights.obs: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_application_insights.obs: Creation complete after 4s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.Insights/components/appi-claude-platform-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [00m50s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m00s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [00m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [00m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [00m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [00m50s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m00s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [01m50s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [02m00s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [02m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Still creating... [02m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Creation complete after 2m27s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.otlp_token: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_role_assignment.apps_kv: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["org-webhook-secret"]: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["agents-webhook-secret"]: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["org-webhook-secret"]: Creation complete after 1s [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/org-webhook-secret/07dc527143ee41ec8ffc9307c65ff4e7]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.otlp_token: Creation complete after 1s [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/otlp-bearer-token/3540df91bd9c4b89afe31708dcb449fe]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["agents-webhook-secret"]: Creation complete after 2s [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/agents-webhook-secret/08b039d4e1c94dafa6c0636805a60414]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [01m50s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_role_assignment.apps_kv: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still creating... [02m00s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_role_assignment.apps_kv: Still creating... [00m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Creation complete after 2m6s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_role_assignment.apps_kv: Creation complete after 26s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df/providers/Microsoft.Authorization/roleAssignments/405ca644-37bc-5da1-d19d-60d49889f4ea]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [00m20s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [00m30s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [00m40s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [00m50s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Still creating... [01m00s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Creation complete after 1m0s [id=2026-12-08T11:45:39Z]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.collector: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.collector: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Still creating... [00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Creation complete after 18s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Error: creating Container App (Subscription: "<subscription-id>"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Resource Group Name: "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Container App Name: "otel-collector"): polling after CreateOrUpdate: polling failed: the Azure API returned the following error:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Status: "Failed"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Code: "ContainerAppOperationError"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Activity Id: ""
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | ---
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | API Response:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | ----[start]----
+apply | Run terraform plan -input=false -no-color -out=tfplan | -----[end]-----
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   with azurerm_container_app.collector,
+apply | Run terraform plan -input=false -no-color -out=tfplan |   on main.tf line 96, in resource "azurerm_container_app" "collector":
+apply | Run terraform plan -input=false -no-color -out=tfplan |   96: resource "azurerm_container_app" "collector" {
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | creating Container App (Subscription: "<subscription-id>"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Resource Group Name: "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Container App Name: "otel-collector"): polling after CreateOrUpdate: polling
+apply | Run terraform plan -input=false -no-color -out=tfplan | failed: the Azure API returned the following error:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Status: "Failed"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Code: "ContainerAppOperationError"
+apply | Run terraform plan -input=false -no-color -out=tfplan | Message: "Failed to provision revision for container app 'otel-collector'.
+apply | Run terraform plan -input=false -no-color -out=tfplan | Error details: The following field(s) are either invalid or missing. Field
+apply | Run terraform plan -input=false -no-color -out=tfplan | 'template.containers.otelcol.image' is invalid with details: 'Invalid value:
+apply | Run terraform plan -input=false -no-color -out=tfplan | MANIFEST_UNKNOWN: manifest unknown; unknown tag=0.115.0';.."
+apply | Run terraform plan -input=false -no-color -out=tfplan | Activity Id: ""
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | ---
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | API Response:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | ----[start]----
+apply | Run terraform plan -input=false -no-color -out=tfplan | {"id":"/subscriptions/<subscription-id>/providers/Microsoft.App/locations/canadacentral/containerappOperationStatuses/ae29162f-5a63-455d-b68b-9fe6a0e78196","name":"ae29162f-5a63-455d-b68b-9fe6a0e78196","status":"Failed","error":{"code":"ContainerAppOperationError","message":"Failed
+apply | Run terraform plan -input=false -no-color -out=tfplan | to provision revision for container app 'otel-collector'. Error details: The
+apply | Run terraform plan -input=false -no-color -out=tfplan | following field(s) are either invalid or missing. Field
+apply | Run terraform plan -input=false -no-color -out=tfplan | 'template.containers.otelcol.image' is invalid with details: 'Invalid value:
+apply | Run terraform plan -input=false -no-color -out=tfplan | MANIFEST_UNKNOWN: manifest unknown; unknown
+apply | Run terraform plan -input=false -no-color -out=tfplan | tag=0.115.0';.."},"startTime":"2026-12-08T11:45:41.1483448"}
+apply | Run terraform plan -input=false -no-color -out=tfplan | -----[end]-----
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...

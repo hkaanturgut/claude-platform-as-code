@@ -1,0 +1,341 @@
+plan | Run terraform init -input=false | terraform init -input=false
+plan | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+plan | Run terraform init -input=false | env:
+plan | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+plan | Run terraform init -input=false |   ARM_USE_OIDC: true
+plan | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+plan | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+plan | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
+plan | Run terraform init -input=false |   TF_VAR_otlp_bearer_token: ***
+plan | Run terraform init -input=false | Initializing the backend...
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+plan | Run terraform init -input=false | use this backend unless the backend configuration changes.
+plan | Run terraform init -input=false | Initializing provider plugins...
+plan | Run terraform init -input=false | - Reusing previous version of hashicorp/azurerm from the dependency lock file
+plan | Run terraform init -input=false | - Reusing previous version of hashicorp/time from the dependency lock file
+plan | Run terraform init -input=false | - Installing hashicorp/azurerm v4.81.0...
+plan | Run terraform init -input=false | - Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+plan | Run terraform init -input=false | - Installing hashicorp/time v0.14.2...
+plan | Run terraform init -input=false | - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
+plan | Run terraform init -input=false | 
+plan | Run terraform init -input=false | Terraform has been successfully initialized!
+plan | Run set +e | terraform plan -input=false -no-color -lock=false -detailed-exitcode | tee plan.txt
+plan | Run set +e | ec=${PIPESTATUS[0]}
+plan | Run set +e | [ "$ec" = 1 ] && exit 1
+plan | Run set +e | data.azurerm_client_config.current: Reading...
+plan | Run set +e | data.azurerm_resource_group.obs: Reading...
+plan | Run set +e | data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD1jNWViNTUwNy0yNjBhLTRhZTItYThmNy01Y2FlNjhmNTBlMTE7b2JqZWN0SWQ9NzdkMGE3MjgtODA5ZC00M2FlLWE4ODAtN2E0NWU1YzdiNGRjO3N1YnNjcmlwdGlvbklkPWZjNGIzOWM1LWFkYWQtNGRlMC1hOTFhLTA2ZGQwOGFhMmU4Zjt0ZW5hbnRJZD1mZmUzZDRmYi0yYzFhLTRiZWUtYmUyZi00YjZlNzhmMTgyYzk=]
+plan | Run set +e | data.azurerm_resource_group.obs: Read complete after 1s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability]
+plan | Run set +e | azurerm_user_assigned_identity.apps: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-claude-observability]
+plan | Run set +e | azurerm_key_vault.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df]
+plan | Run set +e | azurerm_log_analytics_workspace.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.OperationalInsights/workspaces/log-claude-platform-6bf4df]
+plan | Run set +e | azurerm_container_app_environment.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability]
+plan | Run set +e | azurerm_application_insights.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.Insights/components/appi-claude-platform-6bf4df]
+plan | Run set +e | azurerm_role_assignment.apps_kv: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df/providers/Microsoft.Authorization/roleAssignments/405ca644-37bc-5da1-d19d-60d49889f4ea]
+plan | Run set +e | azurerm_key_vault_secret.otlp_token: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/otlp-bearer-token/3540df91bd9c4b89afe31708dcb449fe]
+plan | Run set +e | azurerm_key_vault_secret.webhook["org-webhook-secret"]: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/org-webhook-secret/07dc527143ee41ec8ffc9307c65ff4e7]
+plan | Run set +e | azurerm_key_vault_secret.webhook["agents-webhook-secret"]: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/agents-webhook-secret/08b039d4e1c94dafa6c0636805a60414]
+plan | Run set +e | time_sleep.rbac: Refreshing state... [id=2026-12-08T11:45:39Z]
+plan | Run set +e | azurerm_container_app.receiver: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver]
+plan | Run set +e | Terraform used the selected providers to generate the following execution
+plan | Run set +e | Terraform will perform the following actions:
+plan | Run set +e |   # azurerm_container_app.collector will be created
+plan | Run set +e |       + container_app_environment_id  = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability"
+plan | Run set +e |       + custom_domain_verification_id = (sensitive value)
+plan | Run set +e |       + id                            = (known after apply)
+plan | Run set +e |       + latest_revision_fqdn          = (known after apply)
+plan | Run set +e |       + latest_revision_name          = (known after apply)
+plan | Run set +e |       + location                      = (known after apply)
+plan | Run set +e |       + name                          = "otel-collector"
+plan | Run set +e |       + outbound_ip_addresses         = (known after apply)
+plan | Run set +e |       + resource_group_name           = "rg-claude-platform-observability"
+plan | Run set +e |       + revision_mode                 = "Single"
+plan | Run set +e |       + tags                          = {
+plan | Run set +e |           + "managed_by" = "terraform"
+plan | Run set +e |           + "repo"       = "claude-platform-as-code"
+plan | Run set +e |           + identity_ids = [
+plan | Run set +e |           + principal_id = (known after apply)
+plan | Run set +e |           + tenant_id    = (known after apply)
+plan | Run set +e |           + type         = "UserAssigned"
+plan | Run set +e |           + allow_insecure_connections = false
+plan | Run set +e |           + custom_domain              = (known after apply)
+plan | Run set +e |           + external_enabled           = true
+plan | Run set +e |           + fqdn                       = (known after apply)
+plan | Run set +e |           + target_port                = 4318
+plan | Run set +e |           + transport                  = "http"
+plan | Run set +e |               + latest_revision = true
+plan | Run set +e |               + percentage      = 100
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           # At least one attribute in this block is (or was) sensitive,
+plan | Run set +e |           # so its contents will not be displayed.
+plan | Run set +e |           + cooldown_period_in_seconds       = 300
+plan | Run set +e |           + max_replicas                     = 1
+plan | Run set +e |           + min_replicas                     = 0
+plan | Run set +e |           + polling_interval_in_seconds      = 30
+plan | Run set +e |           + revision_suffix                  = (known after apply)
+plan | Run set +e |           + termination_grace_period_seconds = 0
+plan | Run set +e |               + args              = [
+plan | Run set +e |                   + "--config=env:OTELCOL_CONFIG",
+plan | Run set +e |               + cpu               = 0.25
+plan | Run set +e |               + ephemeral_storage = (known after apply)
+plan | Run set +e |               + image             = "docker.io/otel/opentelemetry-collector-contrib:0.166.0"
+plan | Run set +e |               + memory            = "0.5Gi"
+plan | Run set +e |               + name              = "otelcol"
+plan | Run set +e |                   + name  = "OTELCOL_CONFIG"
+plan | Run set +e |                   + value = <<-EOT
+plan | Run set +e |                         # OpenTelemetry Collector: OTLP/HTTP in (bearer-token auth) -> Azure Monitor out.
+plan | Run set +e |                   + name        = "OTLP_BEARER_TOKEN"
+plan | Run set +e |                   + secret_name = "otlp-bearer-token"
+plan | Run set +e |                   + name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+plan | Run set +e |                   + secret_name = "appinsights-connection-string"
+plan | Run set +e |   # azurerm_container_app.receiver will be updated in-place
+plan | Run set +e |         id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver"
+plan | Run set +e |         name                          = "webhook-receiver"
+plan | Run set +e |         tags                          = {
+plan | Run set +e |             "managed_by" = "terraform"
+plan | Run set +e |             "repo"       = "claude-platform-as-code"
+plan | Run set +e |       - workload_profile_name         = "Consumption" -> null
+plan | Run set +e |         # (9 unchanged attributes hidden)
+plan | Run set +e |         # (5 unchanged blocks hidden)
+plan | Run set +e |   # azurerm_container_app_environment.obs will be updated in-place
+plan | Run set +e |         id                                          = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability"
+plan | Run set +e |         name                                        = "cae-claude-observability"
+plan | Run set +e |         tags                                        = {
+plan | Run set +e |             "managed_by" = "terraform"
+plan | Run set +e |             "repo"       = "claude-platform-as-code"
+plan | Run set +e |         # (17 unchanged attributes hidden)
+plan | Run set +e |           - maximum_count         = 0 -> null
+plan | Run set +e |           - minimum_count         = 0 -> null
+plan | Run set +e |           - name                  = "Consumption" -> null
+plan | Run set +e |           - workload_profile_type = "Consumption" -> null
+plan | Run set +e | Plan: 1 to add, 2 to change, 0 to destroy.
+plan | Run set +e |   + otlp_endpoint_url          = (known after apply)
+apply | Run terraform init -input=false | terraform init -input=false
+apply | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
+apply | Run terraform init -input=false | env:
+apply | Run terraform init -input=false |   TF_IN_AUTOMATION: true
+apply | Run terraform init -input=false |   ARM_USE_OIDC: true
+apply | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
+apply | Run terraform init -input=false |   TF_VAR_otlp_bearer_token: ***
+apply | Run terraform init -input=false | Initializing the backend...
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Successfully configured the backend "azurerm"! Terraform will automatically
+apply | Run terraform init -input=false | use this backend unless the backend configuration changes.
+apply | Run terraform init -input=false | Initializing provider plugins...
+apply | Run terraform init -input=false | - Reusing previous version of hashicorp/azurerm from the dependency lock file
+apply | Run terraform init -input=false | - Reusing previous version of hashicorp/time from the dependency lock file
+apply | Run terraform init -input=false | - Installing hashicorp/azurerm v4.81.0...
+apply | Run terraform init -input=false | - Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+apply | Run terraform init -input=false | - Installing hashicorp/time v0.14.2...
+apply | Run terraform init -input=false | - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
+apply | Run terraform init -input=false | 
+apply | Run terraform init -input=false | Terraform has been successfully initialized!
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform plan -input=false -no-color -out=tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | terraform apply -input=false -no-color tfplan
+apply | Run terraform plan -input=false -no-color -out=tfplan | shell: /usr/bin/bash -e {0}
+apply | Run terraform plan -input=false -no-color -out=tfplan | env:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_IN_AUTOMATION: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_USE_OIDC: true
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_SUBSCRIPTION_ID: <subscription-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_otlp_bearer_token: ***
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_client_config.current: Reading...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_resource_group.obs: Reading...
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD1jNWViNTUwNy0yNjBhLTRhZTItYThmNy01Y2FlNjhmNTBlMTE7b2JqZWN0SWQ9NzdkMGE3MjgtODA5ZC00M2FlLWE4ODAtN2E0NWU1YzdiNGRjO3N1YnNjcmlwdGlvbklkPWZjNGIzOWM1LWFkYWQtNGRlMC1hOTFhLTA2ZGQwOGFhMmU4Zjt0ZW5hbnRJZD1mZmUzZDRmYi0yYzFhLTRiZWUtYmUyZi00YjZlNzhmMTgyYzk=]
+apply | Run terraform plan -input=false -no-color -out=tfplan | data.azurerm_resource_group.obs: Read complete after 0s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_user_assigned_identity.apps: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_log_analytics_workspace.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.OperationalInsights/workspaces/log-claude-platform-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_application_insights.obs: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.Insights/components/appi-claude-platform-6bf4df]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_role_assignment.apps_kv: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.KeyVault/vaults/kv-claudeobs-6bf4df/providers/Microsoft.Authorization/roleAssignments/405ca644-37bc-5da1-d19d-60d49889f4ea]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.otlp_token: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/otlp-bearer-token/3540df91bd9c4b89afe31708dcb449fe]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["agents-webhook-secret"]: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/agents-webhook-secret/08b039d4e1c94dafa6c0636805a60414]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_key_vault_secret.webhook["org-webhook-secret"]: Refreshing state... [id=https://kv-claudeobs-6bf4df.vault.azure.net/secrets/org-webhook-secret/07dc527143ee41ec8ffc9307c65ff4e7]
+apply | Run terraform plan -input=false -no-color -out=tfplan | time_sleep.rbac: Refreshing state... [id=2026-12-08T11:45:39Z]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform used the selected providers to generate the following execution
+apply | Run terraform plan -input=false -no-color -out=tfplan | plan. Resource actions are indicated with the following symbols:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + create
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ update in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Terraform will perform the following actions:
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app.collector will be created
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + resource "azurerm_container_app" "collector" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + container_app_environment_id  = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + custom_domain_verification_id = (sensitive value)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + id                            = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_fqdn          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + latest_revision_name          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + location                      = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + name                          = "otel-collector"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + outbound_ip_addresses         = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + resource_group_name           = "rg-claude-platform-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + revision_mode                 = "Single"
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + tags                          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + identity {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + identity_ids = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-claude-observability",
+apply | Run terraform plan -input=false -no-color -out=tfplan |             ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + principal_id = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + tenant_id    = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + type         = "UserAssigned"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + ingress {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + allow_insecure_connections = false
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + custom_domain              = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + external_enabled           = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + fqdn                       = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + target_port                = 4318
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + transport                  = "http"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + traffic_weight {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + latest_revision = true
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + percentage      = 100
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + secret {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # At least one attribute in this block is (or was) sensitive,
+apply | Run terraform plan -input=false -no-color -out=tfplan |           # so its contents will not be displayed.
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       + template {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + cooldown_period_in_seconds       = 300
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + max_replicas                     = 1
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + min_replicas                     = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + polling_interval_in_seconds      = 30
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + revision_suffix                  = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + termination_grace_period_seconds = 0
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |           + container {
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + args              = [
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + "--config=env:OTELCOL_CONFIG",
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 ]
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + cpu               = 0.25
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + ephemeral_storage = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + image             = "docker.io/otel/opentelemetry-collector-contrib:0.166.0"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + memory            = "0.5Gi"
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + name              = "otelcol"
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name  = "OTELCOL_CONFIG"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + value = <<-EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         # OpenTelemetry Collector: OTLP/HTTP in (bearer-token auth) -> Azure Monitor out.
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         extensions:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           bearertokenauth:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             token: ${env:OTLP_BEARER_TOKEN}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           health_check:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             endpoint: 0.0.0.0:13133
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         receivers:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           otlp:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             protocols:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               http:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 endpoint: 0.0.0.0:4318
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                 auth:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                                   authenticator: bearertokenauth
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         processors:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           batch: {}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         exporters:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           azuremonitor:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             connection_string: ${env:APPLICATIONINSIGHTS_CONNECTION_STRING}
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         
+apply | Run terraform plan -input=false -no-color -out=tfplan |                         service:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           extensions: [bearertokenauth, health_check]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                           pipelines:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                             traces:
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               receivers: [otlp]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               processors: [batch]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                               exporters: [azuremonitor]
+apply | Run terraform plan -input=false -no-color -out=tfplan |                     EOT
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "OTLP_BEARER_TOKEN"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "otlp-bearer-token"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |               + env {
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                   + secret_name = "appinsights-connection-string"
+apply | Run terraform plan -input=false -no-color -out=tfplan |                 }
+apply | Run terraform plan -input=false -no-color -out=tfplan |             }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app.receiver will be updated in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ resource "azurerm_container_app" "receiver" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |         id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         name                          = "webhook-receiver"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         tags                          = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |             "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |             "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |       - workload_profile_name         = "Consumption" -> null
+apply | Run terraform plan -input=false -no-color -out=tfplan |         # (9 unchanged attributes hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |         # (5 unchanged blocks hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   # azurerm_container_app_environment.obs will be updated in-place
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ~ resource "azurerm_container_app_environment" "obs" {
+apply | Run terraform plan -input=false -no-color -out=tfplan |         id                                          = "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         name                                        = "cae-claude-observability"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         tags                                        = {
+apply | Run terraform plan -input=false -no-color -out=tfplan |             "managed_by" = "terraform"
+apply | Run terraform plan -input=false -no-color -out=tfplan |             "repo"       = "claude-platform-as-code"
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |         # (17 unchanged attributes hidden)
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |       - workload_profile {
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - maximum_count         = 0 -> null
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - minimum_count         = 0 -> null
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - name                  = "Consumption" -> null
+apply | Run terraform plan -input=false -no-color -out=tfplan |           - workload_profile_type = "Consumption" -> null
+apply | Run terraform plan -input=false -no-color -out=tfplan |         }
+apply | Run terraform plan -input=false -no-color -out=tfplan |     }
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Plan: 1 to add, 2 to change, 0 to destroy.
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Changes to Outputs:
+apply | Run terraform plan -input=false -no-color -out=tfplan |   + otlp_endpoint_url          = (known after apply)
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | Acquiring state lock. This may take a few moments...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Modifying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Still modifying... [id=/subscriptions/<subscription-id>/cae-claude-observability, 00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app_environment.obs: Modifications complete after 14s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/managedEnvironments/cae-claude-observability]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.collector: Creating...
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Modifying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Still modifying... [id=/subscriptions/<subscription-id>/containerApps/webhook-receiver, 00m10s elapsed]
+apply | Run terraform plan -input=false -no-color -out=tfplan | azurerm_container_app.receiver: Modifications complete after 19s [id=/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/webhook-receiver]
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | Error: a resource with the ID "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/otel-collector" already exists - to be managed via Terraform this resource needs to be imported into the State. Please see the resource documentation for "azurerm_container_app" for more information
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan |   with azurerm_container_app.collector,
+apply | Run terraform plan -input=false -no-color -out=tfplan |   on main.tf line 96, in resource "azurerm_container_app" "collector":
+apply | Run terraform plan -input=false -no-color -out=tfplan |   96: resource "azurerm_container_app" "collector" {
+apply | Run terraform plan -input=false -no-color -out=tfplan | 
+apply | Run terraform plan -input=false -no-color -out=tfplan | a resource with the ID
+apply | Run terraform plan -input=false -no-color -out=tfplan | "/subscriptions/<subscription-id>/resourceGroups/rg-claude-platform-observability/providers/Microsoft.App/containerApps/otel-collector"
+apply | Run terraform plan -input=false -no-color -out=tfplan | already exists - to be managed via Terraform this resource needs to be
+apply | Run terraform plan -input=false -no-color -out=tfplan | imported into the State. Please see the resource documentation for
+apply | Run terraform plan -input=false -no-color -out=tfplan | "azurerm_container_app" for more information
+apply | Run terraform plan -input=false -no-color -out=tfplan | Releasing state lock. This may take a few moments...

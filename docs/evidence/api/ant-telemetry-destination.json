@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-08T11:53:09.923902Z",
+  "delivery_health": {
+    "last_error": null,
+    "last_error_at": null,
+    "last_success_at": null
+  },
+  "display_name": "agents-lab-azure-monitor",
+  "endpoint_url": "https://otel-collector.lemonbush-ff28c5a5.canadacentral.azurecontainerapps.io",
+  "header_names": ["authorization"],
+  "id": "tdst_011ChpDGcQY84ta4dHkWNs6L",
+  "state": {
+    "type": "enabled"
+  },
+  "traces": {
+    "content_mode": "metadata_only",
+    "enabled": true,
+    "endpoint_url": null,
+    "max_content_bytes": null
+  },
+  "type": "telemetry_destination",
+  "updated_at": "2026-12-08T11:53:09.923902Z",
+  "workspaces": {
+    "type": "include"
+  }
+}
