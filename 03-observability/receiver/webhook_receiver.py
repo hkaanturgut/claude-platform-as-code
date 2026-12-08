@@ -10,6 +10,7 @@ Log Analytics (ContainerAppConsoleLogs_CL).
 """
 
 import base64
+import binascii
 import hashlib
 import hmac
 import json
@@ -39,7 +40,12 @@ def verify(secret: str, msg_id: str, timestamp: str, body: bytes, signature_head
         return False
     if abs(time.time() - ts) > TOLERANCE_SECONDS:
         return False
-    key = base64.b64decode(secret.removeprefix("whsec_"))
+    if not secret.startswith("whsec_"):
+        raise ValueError("signing secret is not a whsec_ value")
+    try:
+        key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
+    except binascii.Error as exc:
+        raise ValueError("signing secret is not valid base64") from exc
     signed = f"{msg_id}.{timestamp}.".encode() + body
     expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
     # Header holds space-separated "v1,<sig>" entries (several during secret rotation).
@@ -68,13 +74,18 @@ class Handler(BaseHTTPRequestHandler):
         if length > MAX_BODY:
             return self._reply(413)
         body = self.rfile.read(length)
-        ok = verify(
-            os.environ.get(env_name, ""),
-            self.headers.get("webhook-id", ""),
-            self.headers.get("webhook-timestamp", ""),
-            body,
-            self.headers.get("webhook-signature", ""),
-        )
+        try:
+            ok = verify(
+                os.environ.get(env_name, ""),
+                self.headers.get("webhook-id", ""),
+                self.headers.get("webhook-timestamp", ""),
+                body,
+                self.headers.get("webhook-signature", ""),
+            )
+        except ValueError as exc:
+            # Misconfigured secret: answer 500 so the sender retries once it's fixed.
+            log(source=self.path.strip("/"), verified=False, error=str(exc), webhook_id=self.headers.get("webhook-id"))
+            return self._reply(500)
         if not ok:
             log(source=self.path.strip("/"), verified=False, webhook_id=self.headers.get("webhook-id"))
             return self._reply(401)
