@@ -86,7 +86,7 @@ resource "anthropic_beta_memory" "seed" {
 # --- Agent ------------------------------------------------------------------
 resource "anthropic_beta_agent" "reviewer" {
   name                = "iac-reviewer"
-  description         = "Reviews Terraform changes for risk, using the tf-plan-risk skill and Microsoft Learn."
+  description         = "Reviews Terraform changes for risk with the tf-plan-risk skill, Microsoft Learn and the iac-playbook memory."
   deletion_protection = var.deletion_protection
   model               = { id = var.model }
   system              = <<-EOT
