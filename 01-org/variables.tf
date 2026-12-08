@@ -37,6 +37,12 @@ variable "enable_observability" {
   default     = true
 }
 
+variable "enable_org_webhook" {
+  description = "Organization webhooks API returns 404 for orgs without access (beta)."
+  type        = bool
+  default     = false
+}
+
 variable "otlp_bearer_token" {
   description = "Same token as 03-observability. Write-only: never in state or plan."
   type        = string

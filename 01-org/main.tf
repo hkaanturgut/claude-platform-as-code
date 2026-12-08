@@ -93,8 +93,10 @@ resource "anthropic_beta_telemetry_destination" "otel" {
 
 # Organization events. Terraform never sees the signing secret: regenerate it
 # once and pipe it straight into Key Vault (README > Bootstrap).
+# Off by default: this org gets 404 from /v1/organizations/webhooks (even GET),
+# so the API isn't enabled for it yet.
 resource "anthropic_beta_organization_webhook" "org" {
-  count       = var.enable_observability ? 1 : 0
+  count       = var.enable_observability && var.enable_org_webhook ? 1 : 0
   name        = "${var.name}-org-events"
   description = "Organization events to the Azure webhook receiver."
   url         = "${local.obs.webhook_base_url}/org"
