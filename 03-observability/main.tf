@@ -90,6 +90,12 @@ resource "azurerm_container_app_environment" "obs" {
   resource_group_name        = data.azurerm_resource_group.obs.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.obs.id
   tags                       = local.tags
+
+  # Azure adds this default profile; declaring it stops a perpetual diff.
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 # OTLP/HTTP collector the Claude Platform exports traces to.
@@ -98,6 +104,7 @@ resource "azurerm_container_app" "collector" {
   container_app_environment_id = azurerm_container_app_environment.obs.id
   resource_group_name          = data.azurerm_resource_group.obs.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
   tags                         = local.tags
   depends_on                   = [time_sleep.rbac]
 
@@ -160,6 +167,7 @@ resource "azurerm_container_app" "receiver" {
   container_app_environment_id = azurerm_container_app_environment.obs.id
   resource_group_name          = data.azurerm_resource_group.obs.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
   tags                         = local.tags
   depends_on                   = [time_sleep.rbac]
 
