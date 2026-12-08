@@ -1,0 +1,70 @@
+name: observability (03-observability)
+
+# Azure-side receivers for Claude Platform telemetry and webhooks.
+on:
+  push:
+    branches: [main]
+    paths: ["03-observability/**", ".github/workflows/observability.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC -> Azure
+
+concurrency:
+  group: tf-03-observability
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.ARM_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.ARM_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.ARM_SUBSCRIPTION_ID }}
+  TF_VAR_otlp_bearer_token: ${{ secrets.OTLP_BEARER_TOKEN }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: plan
+    defaults:
+      run:
+        working-directory: 03-observability
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - run: terraform init -input=false
+      - id: plan
+        run: |
+          set +e
+          terraform plan -input=false -no-color -lock=false -detailed-exitcode | tee plan.txt
+          ec=${PIPESTATUS[0]}
+          set -e
+          [ "$ec" = 1 ] && exit 1
+          echo "changes=$([ "$ec" = 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          { echo '### 03-observability plan'; echo '```'; grep -E '^\s+# |^Plan:|^No changes' plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    needs: plan
+    if: needs.plan.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: 03-observability
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - run: terraform init -input=false
+      - run: |
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -no-color tfplan
+          { echo '### 03-observability outputs'; echo '```'; terraform output -no-color; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

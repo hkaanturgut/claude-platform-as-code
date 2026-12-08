@@ -78,6 +78,19 @@ az role assignment create --assignee-object-id "$SP_OID" --assignee-principal-ty
   --role "Storage Blob Data Contributor" \
   --scope "$SA_ID/blobServices/default/containers/$CONTAINER" -o none 2>/dev/null || true
 
+# Observability resource group (03-observability): the pipeline may manage
+# resources and grant roles *inside this group only*.
+OBS_RG="${OBS_RG:-rg-claude-platform-observability}"
+az group create -n "$OBS_RG" -l "$LOCATION" --tags purpose=claude-observability repo="$GITHUB_REPO" -o none
+OBS_RG_ID=$(az group show -n "$OBS_RG" --query id -o tsv)
+for ROLE in "Contributor" "Role Based Access Control Administrator" "Key Vault Secrets Officer"; do
+  az role assignment create --assignee-object-id "$SP_OID" --assignee-principal-type ServicePrincipal \
+    --role "$ROLE" --scope "$OBS_RG_ID" -o none 2>/dev/null || true
+done
+# Same for the admin running the one-time secret seeding.
+az role assignment create --assignee-object-id "$ME" --assignee-principal-type User \
+  --role "Key Vault Secrets Officer" --scope "$OBS_RG_ID" -o none 2>/dev/null || true
+
 cat <<EOF
 
 Backend ready. GitHub repository variables:
