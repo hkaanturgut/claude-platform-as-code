@@ -16,7 +16,9 @@ import hmac
 import json
 import os
 import sys
+import threading
 import time
+from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOLERANCE_SECONDS = 5 * 60
@@ -25,6 +27,22 @@ SECRETS = {
     "/org": "ORG_WEBHOOK_SECRET",
     "/agents": "AGENTS_WEBHOOK_SECRET",
 }
+
+
+# Delivery is at-least-once (a cold start can time out the first attempt and
+# trigger a retry with the same webhook-id). Remember recent IDs per replica.
+_SEEN: "OrderedDict[str, None]" = OrderedDict()
+_SEEN_LOCK = threading.Lock()
+
+
+def first_delivery(webhook_id: str) -> bool:
+    with _SEEN_LOCK:
+        if webhook_id in _SEEN:
+            return False
+        _SEEN[webhook_id] = None
+        if len(_SEEN) > 1000:
+            _SEEN.popitem(last=False)
+        return True
 
 
 def log(**fields):
@@ -94,11 +112,14 @@ class Handler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             return self._reply(400)
         data = event.get("data") or {}
+        webhook_id = self.headers.get("webhook-id", "")
         log(
             source=self.path.strip("/"),
             verified=True,
-            webhook_id=self.headers.get("webhook-id"),
-            event_type=event.get("type") or data.get("type"),
+            duplicate=not first_delivery(webhook_id),
+            webhook_id=webhook_id,
+            # The envelope type is always "event"; the real type is in data.type.
+            event_type=data.get("type") or event.get("type"),
             object_id=data.get("id"),
             event=event,
         )
