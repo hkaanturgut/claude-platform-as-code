@@ -1,0 +1,44 @@
+name: Anthropic federation login
+description: >
+  Exchange this job's GitHub OIDC token for a short-lived Claude Platform token
+  through a federation rule. Writes a federation profile (not the env vars:
+  GitHub tokens carry a jti and are single-use, and plan+apply connect twice).
+inputs:
+  federation-rule-id:
+    required: true
+  service-account-id:
+    required: true
+  organization-id:
+    required: true
+  workspace-id:
+    description: Empty for org-level (org:admin) rules.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RULE_ID: ${{ inputs.federation-rule-id }}
+        SA_ID: ${{ inputs.service-account-id }}
+        ORG_ID: ${{ inputs.organization-id }}
+        WS_ID: ${{ inputs.workspace-id }}
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/anthropic"
+        mkdir -p "$dir/configs"
+        curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+          | jq -r .value > "$RUNNER_TEMP/anthropic-oidc-token"
+        jq -n --arg rule "$RULE_ID" --arg sa "$SA_ID" --arg org "$ORG_ID" \
+              --arg ws "$WS_ID" --arg tok "$RUNNER_TEMP/anthropic-oidc-token" '
+          {version: "1.0",
+           authentication: {type: "oidc_federation", federation_rule_id: $rule,
+             service_account_id: $sa, identity_token: {source: "file", path: $tok}},
+           organization_id: $org}
+          + (if $ws == "" then {} else {workspace_id: $ws} end)' \
+          > "$dir/configs/ci.json"
+        {
+          echo "ANTHROPIC_CONFIG_DIR=$dir"
+          echo "ANTHROPIC_PROFILE=ci"
+        } >> "$GITHUB_ENV"

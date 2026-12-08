@@ -13,3 +13,7 @@ output "service_account_id" {
 output "federation_rule_id" {
   value = anthropic_federation_rule.deploy.id
 }
+
+output "org_ci_service_account_id" {
+  value = anthropic_service_account.org_ci.id
+}

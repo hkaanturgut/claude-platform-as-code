@@ -77,3 +77,19 @@ resource "anthropic_beta_spend_limit" "workspace" {
   period = "monthly"
   scope  = { workspace = { workspace_id = anthropic_workspace.lab.id } }
 }
+
+# --- CI identity for this configuration itself -------------------------------
+# The org pipeline needs an org:admin token. The API can't create an org:admin
+# federation rule, so the rule targeting this account is created once in the
+# Claude Console (see README > Bootstrap) and imported nowhere: it stays a
+# break-glass object outside Terraform on purpose.
+resource "anthropic_service_account" "org_ci" {
+  name                = "${var.name}-org-ci"
+  description         = "Applies 01-org from GitHub Actions (org-admin environment only)."
+  organization_role   = "admin"
+  deletion_protection = var.deletion_protection
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}

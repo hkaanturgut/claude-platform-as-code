@@ -17,16 +17,34 @@ variable "deletion_protection" {
   default = true
 }
 
-variable "mcp_server_url" {
-  description = "Optional MCP server the vault credential is for. null skips the credential."
-  type        = string
-  default     = null
-}
 
-variable "mcp_token" {
-  description = "Bearer token for the MCP server. Write-only: kept out of state and plan."
+variable "github_mcp_token" {
+  description = "Fine-grained GitHub token (read-only contents + pull requests) for the GitHub MCP server. Write-only."
   type        = string
   default     = null
   sensitive   = true
   ephemeral   = true
+}
+
+variable "github_mcp_token_version" {
+  description = "0 = no GitHub MCP. Set to 1 to add it; bump to rotate the token."
+  type        = number
+  default     = 0
+}
+
+variable "enable_schedule" {
+  description = "Create the weekly deployment. Runs cost API credits."
+  type        = bool
+  default     = true
+}
+
+variable "schedule_cron" {
+  type    = string
+  default = "0 9 * * 1" # Mondays 09:00 Toronto
+}
+
+variable "run_budget_cents" {
+  description = "Per-session spend ceiling in USD cents (list price)."
+  type        = string
+  default     = "50"
 }

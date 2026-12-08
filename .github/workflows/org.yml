@@ -1,0 +1,57 @@
+name: org (01-org)
+
+# Org-level pipeline. The org:admin federation rule (created in the Claude
+# Console) only accepts tokens from the `org-admin` environment on main, so this
+# whole job sits behind that environment's approval.
+on:
+  push:
+    branches: [main]
+    paths: ["01-org/**", ".github/workflows/org.yml", ".github/actions/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: tf-01-org
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.ARM_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.ARM_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.ARM_SUBSCRIPTION_ID }}
+  TF_VAR_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+  TF_VAR_github_repository_id: ${{ github.repository_id }}
+  TF_VAR_github_repository_owner_id: ${{ github.repository_owner_id }}
+  TF_VAR_admin_profile: ci
+
+jobs:
+  plan-apply:
+    runs-on: ubuntu-latest
+    environment: org-admin
+    defaults:
+      run:
+        working-directory: 01-org
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - uses: ./.github/actions/anthropic-federation
+        with:
+          federation-rule-id: ${{ vars.ANTHROPIC_ORG_FEDERATION_RULE_ID }}
+          service-account-id: ${{ vars.ANTHROPIC_ORG_SERVICE_ACCOUNT_ID }}
+          organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      - run: terraform init -input=false
+      - run: |
+          set +e
+          terraform plan -input=false -no-color -detailed-exitcode -out=tfplan | tee plan.txt
+          ec=${PIPESTATUS[0]}
+          set -e
+          { echo '### 01-org plan'; echo '```'; grep -E '^\s+# |^Plan:|^No changes' plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$ec" = 1 ] && exit 1
+          if [ "$ec" = 2 ]; then terraform apply -input=false -no-color tfplan; fi
