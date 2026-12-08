@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        dir: [01-org, 02-agents]
+        dir: [01-org, 02-agents, 03-observability]
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
