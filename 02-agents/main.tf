@@ -142,7 +142,7 @@ resource "anthropic_beta_agent" "reviewer" {
     { custom = { skill_id = anthropic_skill.plan_risk.id } },
   ]
 
-  metadata = { managed_by = "terraform" }
+  metadata = { managed_by = "terraform", webhook_test = "2026-12-08" }
 
   lifecycle {
     precondition {
