@@ -112,7 +112,14 @@ resource "anthropic_beta_agent" "reviewer" {
           ]
         }
       },
-      { mcp_toolset = { mcp_server_name = "microsoft-learn" } },
+      {
+        mcp_toolset = {
+          mcp_server_name = "microsoft-learn"
+          # MCP toolsets default to always_ask, which stalls an unattended
+          # scheduled run. Learn is public, read-only documentation.
+          default_config = { permission_policy = "always_allow" }
+        }
+      },
     ],
     local.use_github_mcp ? [
       {
