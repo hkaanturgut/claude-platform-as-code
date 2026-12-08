@@ -1,0 +1,10 @@
+Name
+------------------------------------
+id-claude-observability
+kv-claudeobs-6bf4df
+log-claude-platform-6bf4df
+appi-claude-platform-6bf4df
+cae-claude-observability
+webhook-receiver
+otel-collector
+Application Insights Smart Detection

@@ -8,6 +8,9 @@ from pathlib import Path
 
 from diagrams import Cluster, Diagram, Edge
 from diagrams.azure.identity import AppRegistrations
+from diagrams.azure.compute import ContainerApps
+from diagrams.azure.monitor import ApplicationInsights, LogAnalyticsWorkspaces
+from diagrams.azure.security import KeyVaults
 from diagrams.azure.storage import BlobStorage
 from diagrams.custom import Custom
 from diagrams.onprem.ci import GithubActions
@@ -67,6 +70,7 @@ with Diagram(
             ci = GithubActions("ci.yml\nfmt · validate")
             org_wf = GithubActions("org.yml\nenv: org-admin")
             agents_wf = GithubActions("agents.yml\nplan → production")
+            obs_wf = GithubActions("observability.yml\nplan → production")
         tf = Terraform("Terraform 1.12\nanthropics/anthropic\nv0.1.0")
 
     with Cluster("Azure  ·  rg-claude-platform-tfstate", graph_attr=cluster("", *AZURE)):
@@ -92,6 +96,15 @@ with Diagram(
         ghmcp = Github("GitHub MCP\n(optional)")
         learn - Edge(style="invis") - ghmcp
 
+    with Cluster("Azure  ·  rg-claude-platform-observability (03-observability)", graph_attr=cluster("", *AZURE)):
+        collector = ContainerApps("otel-collector\nOTLP/HTTP + bearer")
+        receiver = ContainerApps("webhook-receiver\nStandard Webhooks")
+        kv = KeyVaults("Key Vault\nwrite-only secrets")
+        appi = ApplicationInsights("App Insights")
+        law = LogAnalyticsWorkspaces("Log Analytics")
+
+    repo >> obs_wf >> tf
+
     dev >> Edge(label="PR / merge") >> repo >> [ci, org_wf, agents_wf]
     [org_wf, agents_wf] >> tf
     tf >> OIDC >> entra >> Edge(label="state lock + read/write") >> state
@@ -105,6 +118,12 @@ with Diagram(
     agent >> Edge(label="read/write") >> memory
     deploy >> Edge(label="sandbox") >> env
     deploy >> Edge(label="credentials") >> vault
+    agent >> Edge(color="#7A3E9D", label="session traces") >> collector
+    deploy >> Edge(color="#7A3E9D", style="dashed", label="webhooks") >> receiver
+    collector >> appi >> law
+    receiver >> Edge(label="stdout") >> law
+    kv >> Edge(style="dotted", label="KV refs (managed identity)") >> [collector, receiver]
+
     agent >> Edge(style="dotted", label="MCP tools") >> learn
     agent >> Edge(style="dotted", label="token from vault") >> ghmcp
 

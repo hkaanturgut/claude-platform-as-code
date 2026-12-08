@@ -1,0 +1,6 @@
+# Environment approvals (GitHub API: /actions/runs/{id}/approvals)
+run 48050890471 | production | approved | by hkaanturgut | 
+run 48053104072 | production | approved | by hkaanturgut | Approved by Claude Code on Kaan's explicit instruction (owner away). Plan: create otel-collector only.
+run 48053621032 | production | approved | by hkaanturgut | Approved by Claude Code on Kaan's explicit instruction (owner away). Re-run after removing the failed otel-collector.
+run 48054009328 | org-admin | approved | by hkaanturgut | Approved by Claude Code on Kaan's explicit instruction (owner away). Adds telemetry destination + org webhook.
+run 48054257838 | org-admin | approved | by hkaanturgut | Approved by Claude Code on Kaan's explicit instruction (owner away). Expected: no changes.

@@ -7,9 +7,9 @@ plan | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
 plan | Run terraform init -input=false | env:
 plan | Run terraform init -input=false |   TF_IN_AUTOMATION: true
 plan | Run terraform init -input=false |   ARM_USE_OIDC: true
-plan | Run terraform init -input=false |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
-plan | Run terraform init -input=false |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
-plan | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+plan | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+plan | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+plan | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
 plan | Run terraform init -input=false |   TF_VAR_organization_id: <org-id>
 plan | Run terraform init -input=false |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
 plan | Run terraform init -input=false |   TF_VAR_github_mcp_token_version: 0
@@ -184,9 +184,9 @@ apply | Run terraform init -input=false | shell: /usr/bin/bash -e {0}
 apply | Run terraform init -input=false | env:
 apply | Run terraform init -input=false |   TF_IN_AUTOMATION: true
 apply | Run terraform init -input=false |   ARM_USE_OIDC: true
-apply | Run terraform init -input=false |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
-apply | Run terraform init -input=false |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
-apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+apply | Run terraform init -input=false |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform init -input=false |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform init -input=false |   ARM_SUBSCRIPTION_ID: <subscription-id>
 apply | Run terraform init -input=false |   TF_VAR_organization_id: <org-id>
 apply | Run terraform init -input=false |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
 apply | Run terraform init -input=false |   TF_VAR_github_mcp_token_version: 0
@@ -214,9 +214,9 @@ apply | Run terraform plan -input=false -no-color -out=tfplan | shell: /usr/bin/
 apply | Run terraform plan -input=false -no-color -out=tfplan | env:
 apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_IN_AUTOMATION: true
 apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_USE_OIDC: true
-apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_CLIENT_ID: c5eb5507-260a-4ae2-a8f7-5cae68f50e11
-apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_TENANT_ID: ffe3d4fb-2c1a-4bee-be2f-4b6e78f182c9
-apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_SUBSCRIPTION_ID: fc4b39c5-adad-4de0-a91a-06dd08aa2e8f
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_CLIENT_ID: <client-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_TENANT_ID: <tenant-id>
+apply | Run terraform plan -input=false -no-color -out=tfplan |   ARM_SUBSCRIPTION_ID: <subscription-id>
 apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_organization_id: <org-id>
 apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_workspace_id: wrkspc_01ST83aYE66JtKRsNeRfQj9q
 apply | Run terraform plan -input=false -no-color -out=tfplan |   TF_VAR_github_mcp_token_version: 0
