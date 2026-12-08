@@ -206,6 +206,7 @@ The Console shows that the CI service account created the deployment, not a pers
 | **Telemetry end to end** | ✅ Console "Send test" passed, and the `anthropic.test` span arrived in App Insights with `cloud_RoleName = claude-platform` | [probes + KQL](docs/evidence/azure/observability-probes.txt) · [png](docs/evidence/console/14-telemetry-test-passed.png) |
 | Collector auth | ✅ No token → 401, wrong token → 401 | [probes](docs/evidence/azure/observability-probes.txt) |
 | Webhook receiver | ✅ `/healthz` 200, unsigned POST → 401. Signature tests: valid, rotation, tampered, stale, missing secret | [probes](docs/evidence/azure/observability-probes.txt) |
+| **Managed Agents webhook end to end** | ✅ A PR changed the agent → CI applied version 5 → `agent.updated` reached `webhook-receiver/agents` and was **signature-verified** | [event](docs/evidence/azure/webhook-agent-updated-verified.json) |
 
 ## Findings
 
@@ -221,7 +222,9 @@ The Console shows that the CI service account created the deployment, not a pers
 | State holds plaintext | Prompts, tool schemas, memory content, skill files and MCP URLs all end up in state, so the backend is encrypted, versioned and Entra-only. `_wo` values never land in state. |
 | Workspace spend limits | 403 "not enabled for this organization": early access only. |
 | Organization webhooks API | `GET` and `POST /v1/organizations/webhooks` return **404** for this team org. The API isn't enabled for it yet, so the resource is opt-in. |
-| Managed Agents webhooks | Workspace-scoped and **Console-only**: no API, no Terraform resource. The signing secret is shown once, so it goes straight into Key Vault from the clipboard. |
+| Managed Agents webhooks | Workspace-scoped and **Console-only**: no API, no Terraform resource. The signing secret is shown once. Store it with a guard that refuses anything not starting with `whsec_`. My first attempt stored the wrong clipboard contents, and the receiver crashed on the first real delivery. |
+| Webhook envelope | The top-level `type` is always `event`. The real type is `data.type` (for example `agent.updated`), and the body carries only IDs, so fetch the object to see what changed. |
+| At-least-once delivery | The first verified `agent.updated` arrived **twice, 12 seconds apart**, with the same `webhook-id`: a retry after the scaled-to-zero receiver's cold start. Deduplicate on `webhook-id`. |
 | Telemetry headers are write-only | The API returns only `header_names`. Changing the token means bumping `headers_wo_version`. |
 | A failed Container App create leaves an orphan | Azure kept the `Failed` app, and the next apply hit "already exists". Delete it or `terraform import` it before re-applying. |
 | Pin real image tags | `otel/opentelemetry-collector-contrib:0.115.0` is gone from Docker Hub. Check that a tag exists before pinning it. |

@@ -1,0 +1,38 @@
+{
+ "ts": 1796737816.2265031,
+ "source": "agents",
+ "verified": true,
+ "webhook_id": "whe_444374934c6c5b45822673a832d1a7a7",
+ "event_type": "event",
+ "object_id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+ "event": {
+  "type": "event",
+  "id": "whe_444374934c6c5b45822673a832d1a7a7",
+  "created_at": "2026-12-08T13:49:52.273526Z",
+  "data": {
+   "type": "agent.updated",
+   "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+   "organization_id": "org_REDACTED",
+   "workspace_id": "wrkspc_01ST83aYE66JtKRsNeRfQj9q"
+  }
+ }
+}
+{
+ "ts": 1796737828.327617,
+ "source": "agents",
+ "verified": true,
+ "webhook_id": "whe_444374934c6c5b45822673a832d1a7a7",
+ "event_type": "event",
+ "object_id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+ "event": {
+  "type": "event",
+  "id": "whe_444374934c6c5b45822673a832d1a7a7",
+  "created_at": "2026-12-08T13:49:52.273526Z",
+  "data": {
+   "type": "agent.updated",
+   "id": "agent_018nwhB8Ev7KvpyWyX9RSQJN",
+   "organization_id": "org_REDACTED",
+   "workspace_id": "wrkspc_01ST83aYE66JtKRsNeRfQj9q"
+  }
+ }
+}
