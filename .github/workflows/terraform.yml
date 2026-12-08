@@ -36,7 +36,6 @@ jobs:
       contents: read
       id-token: write
     env:
-      ANTHROPIC_CONFIG_DIR: ${{ runner.temp }}/anthropic
       ANTHROPIC_PROFILE: ci
       TF_VAR_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
       TF_VAR_workspace_id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
@@ -54,6 +53,8 @@ jobs:
           RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           SA_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
         run: |
+          ANTHROPIC_CONFIG_DIR="$RUNNER_TEMP/anthropic"
+          echo "ANTHROPIC_CONFIG_DIR=$ANTHROPIC_CONFIG_DIR" >> "$GITHUB_ENV"
           mkdir -p "$ANTHROPIC_CONFIG_DIR/configs"
           curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
