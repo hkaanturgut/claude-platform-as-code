@@ -25,7 +25,7 @@ variable "otlp_bearer_token_version" {
 
 variable "collector_image" {
   type    = string
-  default = "otel/opentelemetry-collector-contrib:0.115.0"
+  default = "docker.io/otel/opentelemetry-collector-contrib:0.166.0"
 }
 
 variable "receiver_image" {
