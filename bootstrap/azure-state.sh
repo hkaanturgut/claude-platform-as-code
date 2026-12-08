@@ -52,17 +52,25 @@ fi
 az ad sp show --id "$APP_ID" -o none 2>/dev/null || az ad sp create --id "$APP_ID" -o none
 SP_OID=$(az ad sp show --id "$APP_ID" --query id -o tsv)
 
+# GitHub OIDC subjects now embed immutable IDs:
+#   repo:<owner>@<owner_id>/<repo>@<repo_id>:environment:<env>
+# A renamed or re-created repo/owner can't reuse them.
+OWNER="${GITHUB_REPO%%/*}"; NAME_="${GITHUB_REPO##*/}"
+REPO_ID=$(gh api "repos/$GITHUB_REPO" --jq .id)
+OWNER_ID=$(gh api "repos/$GITHUB_REPO" --jq .owner.id)
+SUBJECT_PREFIX="repo:$OWNER@$OWNER_ID/$NAME_@$REPO_ID"
+
 # Only jobs that run in these GitHub environments can sign in.
 for ENV in plan production org-admin; do
   NAME="gh-env-$ENV"
-  if ! az ad app federated-credential show --id "$APP_ID" --federated-credential-id "$NAME" -o none 2>/dev/null; then
-    az ad app federated-credential create --id "$APP_ID" --parameters "{
-      \"name\": \"$NAME\",
-      \"issuer\": \"https://token.actions.githubusercontent.com\",
-      \"subject\": \"repo:$GITHUB_REPO:environment:$ENV\",
-      \"audiences\": [\"api://AzureADTokenExchange\"]
-    }" -o none
-  fi
+  # Recreate so a changed subject format is picked up on re-run.
+  az ad app federated-credential delete --id "$APP_ID" --federated-credential-id "$NAME" -o none 2>/dev/null || true
+  az ad app federated-credential create --id "$APP_ID" --parameters "{
+    \"name\": \"$NAME\",
+    \"issuer\": \"https://token.actions.githubusercontent.com\",
+    \"subject\": \"$SUBJECT_PREFIX:environment:$ENV\",
+    \"audiences\": [\"api://AzureADTokenExchange\"]
+  }" -o none
 done
 
 # Least privilege: blob data on this one container, nothing else in the subscription.
